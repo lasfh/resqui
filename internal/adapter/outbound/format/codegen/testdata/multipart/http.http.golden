@@ -1,0 +1,23 @@
+POST /upload HTTP/1.1
+Host: api.exemplo.com
+Content-Type: multipart/form-data; boundary=----ResquiFormBoundary7MA4YWxkTrZu0gW0
+
+------ResquiFormBoundary7MA4YWxkTrZu0gW0
+Content-Disposition: form-data; name="descricao"
+
+@/etc/passwd
+------ResquiFormBoundary7MA4YWxkTrZu0gW0
+Content-Disposition: form-data; name="outro"
+
+<arquivo;type=text/html
+------ResquiFormBoundary7MA4YWxkTrZu0gW0
+Content-Disposition: form-data; name="foto"; filename="minha foto.png"
+Content-Type: image/png
+
+<conteúdo do arquivo fotos/minha foto.png>
+------ResquiFormBoundary7MA4YWxkTrZu0gW0
+Content-Disposition: form-data; name="anexo"; filename="final.pdf"
+Content-Type: application/octet-stream
+
+<conteúdo do arquivo relatorio.pdf>
+------ResquiFormBoundary7MA4YWxkTrZu0gW0--

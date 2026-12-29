@@ -1,0 +1,22 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/graphql',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'POST',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_POSTFIELDS => '{"query":"query { usuario(id: \\"1\\") { nome } }","variables":{}}',
+    CURLOPT_HTTPHEADER => [
+        'Content-Type: application/json',
+    ],
+]);
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

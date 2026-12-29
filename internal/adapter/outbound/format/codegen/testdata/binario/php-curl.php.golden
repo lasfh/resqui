@@ -1,0 +1,22 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/arquivos/1',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'PUT',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_POSTFIELDS => file_get_contents('dados.bin'),
+    CURLOPT_HTTPHEADER => [
+        'Content-Type: application/octet-stream',
+    ],
+]);
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

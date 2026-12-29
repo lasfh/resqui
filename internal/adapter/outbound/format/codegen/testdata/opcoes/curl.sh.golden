@@ -1,0 +1,6 @@
+curl --request DELETE 'http://localhost:8080/v1/itens/1' \
+  --location \
+  --insecure \
+  --http2-prior-knowledge \
+  --max-time 30 \
+  --header 'Host: api.interna'

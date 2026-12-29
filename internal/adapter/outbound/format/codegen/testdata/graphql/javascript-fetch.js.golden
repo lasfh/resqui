@@ -1,0 +1,16 @@
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+
+const raw = '{"query":"query { usuario(id: \\"1\\") { nome } }","variables":{}}';
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "manual",
+};
+
+fetch("https://api.exemplo.com/graphql", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));

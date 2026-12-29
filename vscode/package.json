@@ -1,0 +1,219 @@
+{
+  "name": "resqui",
+  "displayName": "Resqui",
+  "description": "%extension.description%",
+  "version": "0.1.0",
+  "publisher": "lasfh",
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "homepage": "https://resqui.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lasfh/resqui.git",
+    "directory": "vscode"
+  },
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "http",
+    "rest",
+    "graphql",
+    "grpc",
+    "websocket",
+    "mock",
+    "openapi",
+    "swagger",
+    "postman"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "resqui.open",
+        "title": "%command.open%",
+        "category": "Resqui",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "resqui.openDocument",
+        "title": "%command.openDocument%",
+        "category": "Resqui",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "resqui.refreshDocs",
+        "title": "%command.refreshDocs%",
+        "category": "Resqui",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "resqui.restart",
+        "title": "%command.restart%",
+        "category": "Resqui"
+      },
+      {
+        "command": "resqui.showLog",
+        "title": "%command.showLog%",
+        "category": "Resqui"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "resqui",
+          "title": "Resqui",
+          "icon": "media/resqui.svg"
+        }
+      ]
+    },
+    "views": {
+      "resqui": [
+        {
+          "id": "resqui.documentos",
+          "name": "%view.documents%",
+          "icon": "media/resqui.svg",
+          "contextualTitle": "Resqui"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "resqui.documentos",
+        "contents": "%view.documents.empty%",
+        "when": "config.resqui.docs.detect"
+      },
+      {
+        "view": "resqui.documentos",
+        "contents": "%view.documents.detectOff%",
+        "when": "!config.resqui.docs.detect"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "resqui.openDocument",
+          "when": "resqui.editorIsApiDocument",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "resqui.openDocument",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(json|ya?ml)$/i",
+          "group": "navigation@90"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "resqui.openDocument",
+          "when": "view == resqui.documentos && viewItem == resqui.documento",
+          "group": "inline"
+        },
+        {
+          "command": "resqui.openDocument",
+          "when": "view == resqui.documentos && viewItem == resqui.documento",
+          "group": "navigation@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "resqui.refreshDocs",
+          "when": "view == resqui.documentos",
+          "group": "navigation"
+        },
+        {
+          "command": "resqui.open",
+          "when": "view == resqui.documentos",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Resqui",
+      "properties": {
+        "resqui.binaryPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.binaryPath%"
+        },
+        "resqui.databasePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.databasePath%"
+        },
+        "resqui.docs.detect": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.docs.detect%"
+        },
+        "resqui.docs.notify": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.docs.notify%"
+        },
+        "resqui.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.codeLens.enabled%"
+        },
+        "resqui.followEditorTheme": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.followEditorTheme%"
+        },
+        "resqui.autoStart": {
+          "type": "string",
+          "enum": [
+            "always",
+            "whenUsed",
+            "never"
+          ],
+          "enumDescriptions": [
+            "%config.autoStart.always%",
+            "%config.autoStart.whenUsed%",
+            "%config.autoStart.never%"
+          ],
+          "default": "always",
+          "description": "%config.autoStart%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "pretest": "tsc -p .",
+    "test": "node --test \"out/test/unit/*.test.js\"",
+    "integracao": "node scripts/integracao.mjs",
+    "vscode:prepublish": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.90.0",
+    "typescript": "^7.0.2"
+  }
+}

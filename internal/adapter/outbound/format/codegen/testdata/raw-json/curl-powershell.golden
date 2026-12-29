@@ -1,0 +1,9 @@
+curl.exe 'https://api.exemplo.com/v1/itens' `
+  --header 'Content-Type: application/json' `
+  --header 'X-Repetido: um' `
+  --header 'X-Repetido: dois' `
+  --header 'X-Vazio;' `
+  --data-raw '{
+  "nome": "Zé",
+  "ativo": true
+}'

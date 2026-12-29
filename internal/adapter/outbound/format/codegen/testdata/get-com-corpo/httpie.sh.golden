@@ -1,0 +1,2 @@
+http '--raw={"query":{"match_all":{}}}' GET 'https://busca.exemplo.com/_search' \
+  'Content-Type:application/json'

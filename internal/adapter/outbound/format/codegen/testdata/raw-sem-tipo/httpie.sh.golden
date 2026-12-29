@@ -1,0 +1,2 @@
+http '--raw=@arquivo-que-nao-deve-ser-lido' PATCH 'https://api.exemplo.com/v1/itens/1' \
+  'Content-Type:'

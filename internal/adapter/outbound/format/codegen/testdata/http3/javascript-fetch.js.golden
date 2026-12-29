@@ -1,0 +1,18 @@
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+
+const raw = '{"a":1}';
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "manual",
+  signal: AbortSignal.timeout(5000),
+};
+
+// O fetch não fixa a versão do HTTP: quem escolhe é o navegador.
+fetch("https://api.exemplo.com/v1/itens", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));

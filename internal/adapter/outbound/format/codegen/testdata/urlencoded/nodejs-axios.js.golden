@@ -1,0 +1,18 @@
+const axios = require("axios");
+
+const data = new URLSearchParams();
+data.append("usuario", "ana@exemplo.com");
+data.append("a b&c=d", "1 2&3=4+5");
+data.append("usuario", "repetido");
+
+const config = {
+  method: "post",
+  url: "https://api.exemplo.com/login",
+  data: data,
+  maxBodyLength: Infinity,
+  maxRedirects: 0,
+};
+
+axios.request(config)
+  .then((response) => console.log(JSON.stringify(response.data)))
+  .catch((error) => console.error(error));

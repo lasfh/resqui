@@ -1,0 +1,7 @@
+GET localhost:9200/pedidos/_search?pretty
+nome: localhost:9200/pedidos/_search
+header Content-Type: "application/json"
+auth: inherit
+corpo: raw
+  tipo: json
+  texto: "\n{\n  \"query\": { \"match\": { \"cliente\": \"ana\" } },\n  \"size\": 5\n}\n"

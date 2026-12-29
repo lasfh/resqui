@@ -1,0 +1,18 @@
+OkHttpClient client = new OkHttpClient().newBuilder()
+    .followRedirects(false)
+    .followSslRedirects(false)
+    .build();
+RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM)
+    .addFormDataPart("descricao", "@/etc/passwd")
+    .addFormDataPart("outro", "<arquivo;type=text/html")
+    .addFormDataPart("foto", "minha foto.png",
+        RequestBody.create(new File("fotos/minha foto.png"), MediaType.parse("image/png")))
+    .addFormDataPart("anexo", "final.pdf",
+        RequestBody.create(new File("relatorio.pdf"), MediaType.parse("application/octet-stream")))
+    .build();
+Request request = new Request.Builder()
+    .url("https://api.exemplo.com/upload")
+    .method("POST", body)
+    .build();
+Response response = client.newCall(request).execute();
+System.out.println(response.body().string());

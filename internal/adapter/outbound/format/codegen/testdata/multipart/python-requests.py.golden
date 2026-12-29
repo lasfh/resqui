@@ -1,0 +1,22 @@
+import requests
+
+url = "https://api.exemplo.com/upload"
+
+files = [
+    ("descricao", (None, "@/etc/passwd")),
+    ("outro", (None, "<arquivo;type=text/html")),
+    ("foto", ("minha foto.png", open("fotos/minha foto.png", "rb"), "image/png")),
+    ("anexo", ("final.pdf", open("relatorio.pdf", "rb"))),
+]
+
+headers = {}
+
+response = requests.request(
+    "POST",
+    url,
+    headers=headers,
+    files=files,
+    allow_redirects=False,
+)
+
+print(response.text)

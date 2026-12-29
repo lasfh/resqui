@@ -1,0 +1,8 @@
+# cria uma cobrança
+curl https://api.exemplo.test/v1/cobrancas \
+  -u chave_de_teste_abc123: \
+  -d valor=2000 \
+  -d moeda=brl \
+  -d "descricao=Pedido n. 6735" \
+  -d "metadados[pedido]"=6735 \
+  --data-urlencode "nota=50% de desconto & frete grátis"

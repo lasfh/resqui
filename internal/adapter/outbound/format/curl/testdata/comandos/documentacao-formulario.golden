@@ -1,0 +1,10 @@
+POST https://api.exemplo.test/v1/cobrancas
+nome: api.exemplo.test/v1/cobrancas
+auth: basic
+  username: "chave_de_teste_abc123"
+corpo: form
+  campo valor (texto): "2000"
+  campo moeda (texto): "brl"
+  campo descricao (texto): "Pedido n. 6735"
+  campo metadados[pedido] (texto): "6735"
+  campo nota (texto): "50% de desconto & frete grátis"

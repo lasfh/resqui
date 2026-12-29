@@ -1,0 +1,30 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/v1/itens',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'POST',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_TIMEOUT => 5,
+    CURLOPT_SSL_VERIFYPEER => false,
+    CURLOPT_SSL_VERIFYHOST => 0,
+    CURLOPT_POSTFIELDS => '{"a":1}',
+    CURLOPT_HTTPHEADER => [
+        'Content-Type: application/json',
+    ],
+]);
+// O HTTP/3 pede o PHP 8.4 ou mais novo e uma libcurl compilada com ele.
+if (!curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_3ONLY)) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

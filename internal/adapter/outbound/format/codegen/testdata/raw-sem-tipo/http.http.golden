@@ -1,0 +1,5 @@
+PATCH /v1/itens/1 HTTP/1.1
+Host: api.exemplo.com
+Content-Length: 30
+
+@arquivo-que-nao-deve-ser-lido

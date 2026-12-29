@@ -1,0 +1,4 @@
+curl 'https://api.exemplo.com/login' \
+  --data-urlencode 'usuario=ana@exemplo.com' \
+  --data-urlencode 'a+b%26c%3Dd=1 2&3=4+5' \
+  --data-urlencode 'usuario=repetido'

@@ -1,0 +1,23 @@
+using System;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+
+var handler = new HttpClientHandler
+{
+    AllowAutoRedirect = false,
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,
+};
+var client = new HttpClient(handler);
+client.Timeout = TimeSpan.FromSeconds(5);
+
+var request = new HttpRequestMessage(new HttpMethod("POST"), "https://api.exemplo.com/v1/itens");
+// O HTTP/3 pede o .NET 7 ou mais novo e, no Linux, o pacote libmsquic.
+request.Version = HttpVersion.Version30;
+request.VersionPolicy = HttpVersionPolicy.RequestVersionExact;
+var content = new StringContent("{\"a\":1}");
+content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
+request.Content = content;
+
+var response = await client.SendAsync(request);
+Console.WriteLine(await response.Content.ReadAsStringAsync());

@@ -1,0 +1,478 @@
+{
+	"info": {
+		"_postman_id": "9285c82d-a41b-429b-86db-93ee6da3e5c3",
+		"name": "Loja <API> & cia",
+		"description": "API de pedidos.\n\nCom **Markdown**.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Admin",
+			"description": "Rotas restritas.",
+			"item": [
+				{
+					"name": "Criar pedido",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('criado', function () {",
+									"    pm.response.to.have.status(201);",
+									"});"
+								]
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"followRedirects": true,
+						"strictSSL": false
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Trace",
+								"value": "{{$guid}}"
+							},
+							{
+								"key": "X-Debug",
+								"value": "1",
+								"description": "só em teste",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"item\": 42,\n  \"quando\": \"{{$isoTimestamp}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/lojas/:loja/pedidos?detalhe=true",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"lojas",
+								":loja",
+								"pedidos"
+							],
+							"query": [
+								{
+									"key": "detalhe",
+									"value": "true"
+								},
+								{
+									"key": "pagina",
+									"value": "",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "loja",
+									"value": "42",
+									"description": "id da loja"
+								}
+							]
+						},
+						"description": "Cria um pedido."
+					},
+					"response": [
+						{
+							"name": "Pedido criado",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/lojas/42/pedidos?detalhe=true",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"lojas",
+										"42",
+										"pedidos"
+									],
+									"query": [
+										{
+											"key": "detalhe",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\"id\": 1001}"
+						}
+					]
+				},
+				{
+					"name": "Vazia",
+					"item": [],
+					"auth": {
+						"type": "noauth"
+					}
+				}
+			],
+			"auth": {
+				"type": "basic",
+				"basic": [
+					{
+						"key": "username",
+						"value": "{{adminUser}}",
+						"type": "string"
+					},
+					{
+						"key": "password",
+						"value": "{{adminPass}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"console.log('pasta Admin');"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Saúde (sem auth)",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consulta GraphQL",
+			"protocolProfileBehavior": {
+				"disableCookies": true,
+				"protocolVersion": "http1"
+			},
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "key",
+							"value": "X-Chave",
+							"type": "string"
+						},
+						{
+							"key": "value",
+							"value": "{{chave}}",
+							"type": "string"
+						},
+						{
+							"key": "in",
+							"value": "query",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query P($id: ID!) { pedido(id: $id) { total } }",
+						"variables": "{ \"id\": {{pedidoId}} }",
+						"operationName": "P"
+					}
+				},
+				"url": {
+					"raw": "https://api.exemplo.test/graphql",
+					"protocol": "https",
+					"host": [
+						"api",
+						"exemplo",
+						"test"
+					],
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Formulários",
+			"request": {
+				"auth": {
+					"type": "digest",
+					"digest": [
+						{
+							"key": "username",
+							"value": "{{u}}",
+							"type": "string"
+						},
+						{
+							"key": "password",
+							"value": "{{p}}",
+							"type": "string"
+						},
+						{
+							"key": "algorithm",
+							"value": "SHA-256",
+							"type": "string"
+						},
+						{
+							"key": "disableRetryRequest",
+							"value": true,
+							"type": "boolean"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "nome",
+							"value": "a&b<c>",
+							"type": "text",
+							"description": "texto"
+						},
+						{
+							"key": "meta",
+							"value": "{}",
+							"type": "text",
+							"contentType": "application/json"
+						},
+						{
+							"key": "foto",
+							"type": "file",
+							"src": null,
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/form#topo",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"form"
+					],
+					"hash": "topo"
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "accessToken",
+							"value": "{{at}}",
+							"type": "string"
+						},
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						},
+						{
+							"key": "headerPrefix",
+							"value": "Token",
+							"type": "string"
+						},
+						{
+							"key": "useBrowser",
+							"value": false,
+							"type": "boolean"
+						},
+						{
+							"key": "tokenRequestParams",
+							"value": [
+								{
+									"key": "audience",
+									"value": "x",
+									"enabled": true,
+									"send_as": "request_body"
+								}
+							],
+							"type": "any"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password"
+						},
+						{
+							"key": "escopo",
+							"value": "tudo",
+							"disabled": true
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Binário",
+			"request": {
+				"auth": {
+					"type": "edgegrid",
+					"edgegrid": [
+						{
+							"key": "accessToken",
+							"value": "{{a}}",
+							"type": "string"
+						},
+						{
+							"key": "clientToken",
+							"value": "{{c}}",
+							"type": "string"
+						},
+						{
+							"key": "clientSecret",
+							"value": "{{s}}",
+							"type": "string"
+						},
+						{
+							"key": "headersToSign",
+							"value": [
+								"x-a",
+								"x-b"
+							],
+							"type": "any"
+						},
+						{
+							"key": "maxBodySize",
+							"value": 131072,
+							"type": "number"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "file",
+					"file": {
+						"src": null
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/upload",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"upload"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"pm.variables.set('agora', Date.now());"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"console.log('fim');"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api.exemplo.test:8443/v1",
+			"type": "string",
+			"description": "raiz"
+		},
+		{
+			"key": "senha",
+			"value": "{{cofre}}",
+			"type": "secret"
+		},
+		{
+			"key": "antiga",
+			"value": "x",
+			"type": "string",
+			"disabled": true
+		}
+	],
+	"protocolProfileBehavior": {
+		"disableCookies": false,
+		"followRedirects": false,
+		"protocolVersion": "http2"
+	}
+}

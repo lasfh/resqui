@@ -1,0 +1,8 @@
+POST https://loja.exemplo.test/api/anexos
+nome: loja.exemplo.test/api/anexos
+header origin: "https://loja.exemplo.test"
+auth: inherit
+corpo: multipart
+  campo titulo (texto): "Relatório de março"
+  campo anexo (arquivo): "" [text/csv] — arquivo original: relatorio.csv
+aviso: O campo "anexo" envia o arquivo "relatorio.csv": escolha o arquivo no campo (o conteúdo que veio no comando não foi guardado).

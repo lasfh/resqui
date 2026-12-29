@@ -1,0 +1,2 @@
+http --follow --verify=no --timeout=30 DELETE 'http://localhost:8080/v1/itens/1' \
+  'Host:api.interna'

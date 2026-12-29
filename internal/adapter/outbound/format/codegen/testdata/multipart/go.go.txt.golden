@@ -1,0 +1,83 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"io"
+	"log"
+	"mime/multipart"
+	"net/http"
+	"net/textproto"
+	"os"
+)
+
+func main() {
+	endpoint := "https://api.exemplo.com/upload"
+
+	payload := &bytes.Buffer{}
+	writer := multipart.NewWriter(payload)
+	if err := writer.WriteField("descricao", "@/etc/passwd"); err != nil {
+		log.Fatal(err)
+	}
+	if err := writer.WriteField("outro", "<arquivo;type=text/html"); err != nil {
+		log.Fatal(err)
+	}
+	{
+		file, err := os.Open("fotos/minha foto.png")
+		if err != nil {
+			log.Fatal(err)
+		}
+		defer file.Close()
+		h := make(textproto.MIMEHeader)
+		h.Set("Content-Disposition", multipart.FileContentDisposition("foto", "minha foto.png"))
+		h.Set("Content-Type", "image/png")
+		part, err := writer.CreatePart(h)
+		if err != nil {
+			log.Fatal(err)
+		}
+		if _, err := io.Copy(part, file); err != nil {
+			log.Fatal(err)
+		}
+	}
+	{
+		file, err := os.Open("relatorio.pdf")
+		if err != nil {
+			log.Fatal(err)
+		}
+		defer file.Close()
+		part, err := writer.CreateFormFile("anexo", "final.pdf")
+		if err != nil {
+			log.Fatal(err)
+		}
+		if _, err := io.Copy(part, file); err != nil {
+			log.Fatal(err)
+		}
+	}
+	if err := writer.Close(); err != nil {
+		log.Fatal(err)
+	}
+
+	req, err := http.NewRequest("POST", endpoint, payload)
+	if err != nil {
+		log.Fatal(err)
+	}
+	req.Header.Set("Content-Type", writer.FormDataContentType())
+
+	client := &http.Client{
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+
+	res, err := client.Do(req)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer res.Body.Close()
+
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(body))
+}

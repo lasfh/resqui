@@ -1,0 +1,8 @@
+{
+  "gerador": "openapi-generator",
+  "saida": "./cliente",
+  "opcoes": {
+    "pacote": "cliente",
+    "versaoDoGerador": "7.4.0"
+  }
+}

@@ -1,0 +1,141 @@
+{
+	"info": {
+		"_postman_id": "0b7d6a0e-3c1f-4c5e-9a57-2f4f6a1d9e11",
+		"name": "Loja completa",
+		"description": "Junta o que aparece em coleções de verdade.",
+		"schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26241780"
+	},
+	"auth": {
+		"type": "oauth2",
+		"oauth2": [
+			{ "key": "accessToken", "value": "{{access_token}}", "type": "string" },
+			{ "key": "headerPrefix", "value": "Token", "type": "string" },
+			{ "key": "addTokenTo", "value": "header", "type": "string" },
+			{ "key": "useBrowser", "value": false, "type": "boolean" },
+			{ "key": "tokenRequestParams", "type": "any", "value": [
+				{ "key": "audience", "value": "https://api.exemplo.test", "enabled": true, "send_as": "request_body" } ] }
+		]
+	},
+	"event": [
+		{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["console.log('coleção 1');\r", "console.log('fim');\r"] } },
+		{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": "console.log('coleção 2');" } },
+		{ "listen": "test", "script": { "type": "text/javascript", "exec": [""] } }
+	],
+	"protocolProfileBehavior": { "followRedirects": false, "tlsCipherSelection": ["AES128-SHA"] },
+	"variable": [
+		{ "key": "baseUrl", "value": "{{protocolo}}://{{host}}/v1", "type": "string", "description": "raiz da API" },
+		{ "key": "senha", "value": "", "type": "secret" },
+		{ "key": "limite", "value": 10, "type": "number" },
+		{ "key": "filtro", "value": { "ativo": true }, "type": "any" },
+		{ "id": "por-id", "value": "antigo" }
+	],
+	"item": [
+		{
+			"name": "Admin",
+			"auth": { "type": "basic", "basic": [
+				{ "key": "username", "value": "{{adminUser}}", "type": "string" },
+				{ "key": "password", "value": "{{adminPass}}", "type": "string" } ] },
+			"event": [
+				{ "listen": "prerequest", "script": { "exec": ["console.log('pasta');"] } },
+				{ "listen": "test", "disabled": true, "script": { "exec": ["console.log('desligado');"] } }
+			],
+			"protocolProfileBehavior": { "strictSSL": false },
+			"variable": [{ "key": "inerte", "value": "x" }],
+			"item": [
+				{
+					"name": "Usuário",
+					"event": [
+						{ "listen": "test", "script": { "type": "text/javascript", "packages": { "lib": { "id": "1" } },
+							"exec": ["const lib = pm.require('@org/lib');", "pm.test('ok', () => pm.response.to.have.status(200));"] } },
+						{ "listen": "beforeSend", "script": { "exec": ["x()"] } },
+						{ "listen": "prerequest", "script": { "src": "https://exemplo.test/script.js" } }
+					],
+					"protocolProfileBehavior": { "disableBodyPruning": true, "disabledSystemHeaders": { "user-agent": true }, "protocolVersion": "http2" },
+					"request": {
+						"method": "GET",
+						"description": { "content": "Busca um usuário.", "type": "text/markdown" },
+						"header": "X-Trace: {{$randomUUID}}\nAccept: application/json",
+						"body": { "mode": "raw", "raw": "{\"q\": 1}", "disabled": true },
+						"url": {
+							"raw": "{{baseUrl}}/users/:id/arquivos/:arquivo.json?ativo&campo=",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", ":id", "arquivos", ":arquivo.json"],
+							"query": [
+								{ "key": "ativo", "value": null, "description": "só os ativos" },
+								{ "key": "campo", "value": "" }
+							],
+							"variable": [
+								{ "key": "id", "value": "{{usuarioId}}", "description": "id do usuário" },
+								{ "id": "arquivo", "value": "contrato" }
+							]
+						},
+						"proxy": { "host": "proxy.local", "port": 3128 }
+					},
+					"response": [
+						{
+							"name": "Encontrado",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": { "raw": "{{baseUrl}}/users/7/arquivos/contrato.json?ativo", "host": ["{{baseUrl}}"],
+									"path": ["users", "7", "arquivos", "contrato.json"], "query": [{ "key": "ativo", "value": null }] }
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{ "key": "Content-Type", "value": "application/json; charset=utf-8" },
+								{ "key": "Content-Length", "value": "18" },
+								"Content-Encoding: gzip",
+								{ "key": "X-Request-Id", "value": "abc" }
+							],
+							"cookie": [{ "name": "s", "value": "1", "domain": "exemplo.test", "path": "/" }],
+							"body": "{\n  \"id\": 7\n}"
+						},
+						{ "name": "Sem permissão", "status": "403 Forbidden", "header": "Content-Type: text/plain", "body": null },
+						42
+					]
+				}
+			]
+		},
+		{
+			"name": "Assinaturas",
+			"item": [
+				{ "name": "AWS", "request": { "method": "PUT", "header": [], "url": "https://s3.amazonaws.com/b/k",
+					"auth": { "type": "awsv4", "awsv4": { "accessKey": "{{ak}}", "secretKey": "{{sk}}", "region": "sa-east-1", "service": "s3" } } } },
+				{ "name": "Digest", "request": { "url": "http://h/d",
+					"auth": { "type": "digest", "digest": [{ "key": "username", "value": "u" }, { "key": "algorithm", "value": "MD5" }] } } }
+			]
+		},
+		{
+			"name": "GraphQL",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": { "mode": "graphql", "graphql": { "query": "query U($id: ID!) { u(id: $id) { nome } }",
+					"variables": { "id": 7 }, "operationName": "U" } },
+				"url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"], "port": 8443 }
+			}
+		},
+		{
+			"name": "Upload",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": { "mode": "formdata", "formdata": [
+					{ "key": "meta", "value": "{\"a\":1}", "type": "text", "contentType": "application/json", "description": "metadados" },
+					{ "key": "fotos", "type": "file", "src": ["a.png", "b.png"] } ] },
+				"url": "{{baseUrl}}/upload"
+			}
+		},
+		{
+			"name": "Formulário em texto",
+			"request": { "method": "POST", "body": { "mode": "urlencoded", "urlencoded": "a=1&b=dois" }, "url": "{{baseUrl}}/form" }
+		},
+		{ "name": "Só a URL", "request": "{{baseUrl}}/ping?x=1" },
+		{ "name": "Sem nada" },
+		{ "name": "Estragado", "request": 42 },
+		"não é item"
+	]
+}

@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info:
+  title: Versão 2
+  version: 2.0.0
+  description: Nome com caracteres de glob, para o teste do vigia do arquivo.
+paths:
+  /v2/pets:
+    get:
+      summary: Lista os pets
+      responses:
+        '200':
+          description: ok

@@ -1,0 +1,6 @@
+curl -sSL --fail-with-body --retry 3 --connect-timeout 5 -m 20 \
+  -o /tmp/saida.json -w '%{http_code}\n' \
+  -x http://proxy.exemplo.test:3128 --cacert /etc/ssl/interno.pem \
+  -A 'robo/2.0' -e 'https://exemplo.test/origem' \
+  --http2 -k \
+  'https://api.exemplo.test/v1/relatorios?de=2026-01-01&ate=2026-01-31' | jq '.itens'

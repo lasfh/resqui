@@ -1,0 +1,3 @@
+curl --request PUT 'https://api.exemplo.com/arquivos/1' \
+  --header 'Content-Type: application/octet-stream' \
+  --data-binary '@dados.bin'

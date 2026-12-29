@@ -1,0 +1,21 @@
+{
+  "extension.description": "Resqui dentro del editor: la aplicación completa en una pestaña y documentos Swagger/OpenAPI sincronizados como colecciones de solo lectura.",
+  "command.open": "Abrir interfaz",
+  "command.openDocument": "Abrir documento de API",
+  "command.refreshDocs": "Actualizar documentos de API",
+  "command.restart": "Reiniciar servidor",
+  "command.showLog": "Mostrar registro",
+  "view.documents": "Documentos de API",
+  "view.documents.empty": "No se encontró ningún documento Swagger u OpenAPI en esta área de trabajo.\nResqui busca archivos con nombres como swagger, openapi, api-docs o apidocs, y revisa cada archivo JSON o YAML que abras en el editor.\n[Abrir Resqui](command:resqui.open)\n[Buscar de nuevo](command:resqui.refreshDocs)",
+  "view.documents.detectOff": "La detección de documentos de API está desactivada.\n[Abrir configuración](command:workbench.action.openSettings?%5B%22resqui.docs.detect%22%5D)\n[Abrir Resqui](command:resqui.open)",
+  "config.binaryPath": "Ruta del ejecutable `resqui`. Si está vacía, la extensión busca `bin/resqui` dentro de la extensión, luego `resqui` en el `PATH` y luego `/Applications/Resqui.app` en macOS. Solo cuenta la configuración del usuario: un área de trabajo no puede cambiarla.",
+  "config.databasePath": "Ruta del archivo de base de datos de Resqui. Si está vacía, cada área de trabajo tiene su propia base de datos en el almacenamiento de la extensión. Solo cuenta la configuración del usuario: un área de trabajo no puede cambiarla.",
+  "config.docs.detect": "Buscar documentos Swagger y OpenAPI en el área de trabajo y listarlos en la vista de Resqui.",
+  "config.docs.notify": "Ofrecer, una vez por área de trabajo, abrir los documentos de API encontrados.",
+  "config.codeLens.enabled": "Mostrar el CodeLens \"Probar en Resqui\" encima de cada operación en documentos Swagger y OpenAPI.",
+  "config.followEditorTheme": "Intenta adaptar los colores de la interfaz de Resqui al tema de colores activo de VS Code.",
+  "config.autoStart": "Cuándo iniciar automáticamente el servidor de Resqui en segundo plano al abrir un área de trabajo (para que los clientes MCP la encuentren de inmediato).",
+  "config.autoStart.always": "Iniciar siempre en segundo plano cuando haya una carpeta de área de trabajo abierta.",
+  "config.autoStart.whenUsed": "Iniciar en segundo plano solo si esta área de trabajo ya ha usado Resqui.",
+  "config.autoStart.never": "No iniciar automáticamente; arrancar solo al abrir la interfaz o un documento."
+}

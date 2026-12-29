@@ -1,0 +1,83 @@
+{
+  "format": "resqui/collection@3",
+  "name": "Serviços",
+  "auth": {
+    "type": ""
+  },
+  "options": {
+    "timeoutSeconds": 30,
+    "followRedirects": true,
+    "skipTlsVerify": false,
+    "httpVersion": "auto",
+    "cookieJar": false
+  },
+  "services": [
+    {
+      "name": "api",
+      "mode": "preset",
+      "preset": "node",
+      "image": "node:lts-alpine",
+      "port": 8080,
+      "pathPrefix": "/",
+      "cors": "resqui",
+      "workdir": "/app",
+      "env": [
+        {
+          "name": "NODE_ENV",
+          "value": "development"
+        },
+        {
+          "name": "DB_PASS",
+          "secret": true
+        }
+      ],
+      "buildNetwork": "auto",
+      "memoryMiB": 512,
+      "cpus": 1,
+      "readyTimeoutSec": 30,
+      "files": [
+        {
+          "path": "package.json",
+          "content": "{\"dependencies\":{\"ws\":\"^8\"}}"
+        },
+        {
+          "path": "server.js",
+          "content": "require('http').createServer((q, s) =\u003e s.end('oi')).listen(process.env.PORT)\n"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "mode": "dockerfile",
+      "dockerfile": "build/Dockerfile",
+      "command": [
+        "/srv/bin/run.sh",
+        "--porta",
+        "9000"
+      ],
+      "overrideEntrypoint": true,
+      "port": 9000,
+      "pathPrefix": "/auth/v1",
+      "stripPrefix": true,
+      "cors": "service",
+      "workdir": "/srv",
+      "buildNetwork": "none",
+      "user": "1000:1000",
+      "memoryMiB": 256,
+      "cpus": 0.5,
+      "readyTimeoutSec": 60,
+      "files": [
+        {
+          "path": "bin/run.sh",
+          "content": "#!/bin/sh\nexec /srv/servidor\n",
+          "executable": true
+        },
+        {
+          "path": "build/Dockerfile",
+          "content": "FROM alpine\nCOPY . /srv\n"
+        }
+      ]
+    }
+  ],
+  "items": []
+}

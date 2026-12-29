@@ -1,0 +1,20 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'GET',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_TIMEOUT => 5,
+    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+]);
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

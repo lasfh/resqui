@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Resqui
+GenericName=HTTP API Client
+GenericName[pt_BR]=Cliente de API HTTP
+GenericName[es]=Cliente de API HTTP
+Comment=Local-first HTTP, GraphQL, gRPC and WebSocket API client with mock servers
+Comment[pt_BR]=Cliente local de APIs HTTP, GraphQL, gRPC e WebSocket com servidores mock
+Comment[es]=Cliente local de APIs HTTP, GraphQL, gRPC y WebSocket con servidores mock
+Exec=/usr/bin/resqui -open
+TryExec=/usr/bin/resqui
+Icon=resqui
+Terminal=false
+Categories=Development;WebDevelopment;Network;
+Keywords=http;rest;graphql;grpc;websocket;openapi;swagger;mock;api;
+StartupNotify=false

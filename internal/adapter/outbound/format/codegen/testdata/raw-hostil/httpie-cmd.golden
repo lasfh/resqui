@@ -1,0 +1,1 @@
+ERRO: gerar código: o alvo não consegue escrever esta requisição: um valor tem retorno de carro ou outro caractere de controle, que o cmd não consegue passar; use o bash ou o PowerShell

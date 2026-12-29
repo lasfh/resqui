@@ -1,0 +1,12 @@
+POST /v1/itens HTTP/1.1
+Host: api.exemplo.com
+Content-Type: application/json
+X-Repetido: um
+X-Repetido: dois
+X-Vazio: 
+Content-Length: 36
+
+{
+  "nome": "Zé",
+  "ativo": true
+}

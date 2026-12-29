@@ -1,0 +1,97 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "API de Pedidos", "version": "2.0" },
+  "servers": [
+    {
+      "url": "https://{regiao}.api.exemplo.com/v2",
+      "description": "Produção",
+      "variables": { "regiao": { "default": "br" } }
+    },
+    { "url": "https://homolog.api.exemplo.com/v2", "description": "Homologação" }
+  ],
+  "security": [{ "bearerAuth": [] }],
+  "tags": [{ "name": "Pedidos", "description": "Compras." }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer" },
+      "chaveNaQuery": { "type": "apiKey", "name": "api_key", "in": "query" },
+      "sessao": { "type": "apiKey", "name": "sid", "in": "cookie" }
+    },
+    "parameters": {
+      "Pagina": { "name": "pagina", "in": "query", "schema": { "type": "integer", "default": 1 } }
+    },
+    "requestBodies": {
+      "PedidoBody": {
+        "required": true,
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Pedido" } } }
+      }
+    },
+    "schemas": {
+      "Pedido": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "total": { "type": "number" },
+          "status": { "type": "string", "enum": ["novo", "pago"] },
+          "itens": { "type": "array", "items": { "$ref": "#/components/schemas/Item" } }
+        }
+      },
+      "Item": {
+        "allOf": [
+          { "type": "object", "properties": { "sku": { "type": "string" } } },
+          { "type": "object", "properties": { "qtd": { "type": "integer", "default": 1 } } }
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/pedidos": {
+      "get": {
+        "tags": ["Pedidos"],
+        "summary": "Listar pedidos",
+        "parameters": [
+          { "$ref": "#/components/parameters/Pagina" },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["novo", "pago"] } }
+        ],
+        "responses": { "200": { "description": "OK", "content": { "application/json": {} } } }
+      },
+      "post": {
+        "tags": ["Pedidos"],
+        "summary": "Criar pedido",
+        "requestBody": { "$ref": "#/components/requestBodies/PedidoBody" },
+        "responses": { "201": { "description": "Criado" } }
+      }
+    },
+    "/pedidos/{id}/anexos": {
+      "post": {
+        "tags": ["Anexos"],
+        "summary": "Enviar anexo",
+        "security": [{ "chaveNaQuery": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "example": "42" } },
+          { "name": "sid", "in": "cookie", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "arquivo": { "type": "string", "format": "binary" },
+                  "titulo": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Criado" } }
+      },
+      "get": {
+        "tags": ["Anexos"],
+        "summary": "Baixar anexo",
+        "deprecated": true,
+        "responses": { "200": { "description": "OK", "content": { "application/pdf": {} } } }
+      }
+    }
+  }
+}

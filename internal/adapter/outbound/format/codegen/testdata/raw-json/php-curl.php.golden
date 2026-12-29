@@ -1,0 +1,28 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/v1/itens',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'POST',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_POSTFIELDS => '{
+  "nome": "Zé",
+  "ativo": true
+}',
+    CURLOPT_HTTPHEADER => [
+        'Content-Type: application/json',
+        'X-Repetido: um',
+        'X-Repetido: dois',
+        'X-Vazio;',
+    ],
+]);
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

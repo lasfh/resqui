@@ -1,0 +1,25 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/v1/itens/1?x=\'y\'',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'PUT',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_POSTFIELDS => "a'b\"c\\d \$HOME `id` \$(id) !x\n" .
+        "linha 2\tcol\r\n" .
+        "çã 😀 \xE2\x80\xAEfim",
+    CURLOPT_HTTPHEADER => [
+        'X-Hostil: a\'b"c\\d $HOME `id` çã',
+        'Content-Type: text/plain',
+    ],
+]);
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

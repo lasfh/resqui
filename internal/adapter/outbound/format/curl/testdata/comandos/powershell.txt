@@ -1,0 +1,6 @@
+curl.exe -X POST "https://api.exemplo.test/v1/clientes" `
+  -H "Authorization: Bearer $env:API_TOKEN" `
+  -H 'Content-Type: application/json' `
+  -H "X-Empresa: Sant'Anna ""Matriz""" `
+  -d '{\"nome\":\"João d''Ávila\",\"apelido\":\"o \\\"Jota\\\"\"}' `
+  --max-time 15 -k

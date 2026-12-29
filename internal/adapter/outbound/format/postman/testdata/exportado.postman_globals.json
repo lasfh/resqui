@@ -1,0 +1,15 @@
+{
+	"id": "f5559401-0a01-4e80-b769-706bd14eb85e",
+	"name": "Globals",
+	"values": [
+		{
+			"key": "empresa",
+			"value": "Exemplo <Ltda> & cia",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-12-11T16:18:11.521Z",
+	"_postman_exported_using": "Resqui/teste"
+}

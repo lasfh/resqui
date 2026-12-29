@@ -1,0 +1,11 @@
+POST https://loja.exemplo.test/api/consulta?x=1&y=2
+nome: loja.exemplo.test/api/consulta
+header User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0"
+header Accept: "*/*"
+header Content-Type: "application/json"
+cookie visita: "1"
+auth: inherit
+corpo: raw
+  tipo: json
+  texto: "{\"cliente\":\"Sant'Anna\",\"pasta\":\"C:\\\\dados\",\"consulta\":\"query($id: ID) { a }\",\"desconto\":\"50%20\",\"crase\":\"a`b\"}"
+aviso: O comando está no estilo do cmd do Windows: a conversão das aspas e das barras invertidas é aproximada, confira o corpo e os headers.

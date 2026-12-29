@@ -1,0 +1,21 @@
+POST https://loja.exemplo.test/api/login
+nome: loja.exemplo.test/api/login
+header User-Agent: "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0"
+header Accept: "*/*"
+header Accept-Language: "pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3"
+header Content-Type: "application/x-www-form-urlencoded; charset=UTF-8"
+header Origin: "https://loja.exemplo.test"
+header Connection: "keep-alive"
+header Sec-Fetch-Dest: "empty"
+header Sec-Fetch-Mode: "cors"
+header Sec-Fetch-Site: "same-origin"
+header Pragma: "no-cache"
+cookie visita: "1"
+cookie idioma: "pt-BR"
+auth: inherit
+corpo: form
+  campo usuario (texto): "ana@exemplo.test"
+  campo senha (texto): "s3nh@ com espaço"
+  campo lembrar (texto): "on"
+aviso: O header Accept-Encoding foi descartado: o Resqui negocia a compressão sozinho, e com ele escrito à mão a resposta chegaria comprimida.
+aviso: A opção --compressed foi descartada: o Resqui já pede e desfaz a compressão sozinho.

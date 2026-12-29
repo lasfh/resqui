@@ -1,0 +1,24 @@
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => 'https://api.exemplo.com/upload',
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => 'POST',
+    CURLOPT_FOLLOWLOCATION => false,
+    CURLOPT_POSTFIELDS => [
+        'descricao' => '@/etc/passwd',
+        'outro' => '<arquivo;type=text/html',
+        'foto' => new CURLFile('fotos/minha foto.png', 'image/png', 'minha foto.png'),
+        'anexo' => new CURLFile('relatorio.pdf', '', 'final.pdf'),
+    ],
+]);
+
+$response = curl_exec($curl);
+if ($response === false) {
+    echo curl_error($curl), PHP_EOL;
+    exit(1);
+}
+
+echo $response;

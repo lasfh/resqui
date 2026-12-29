@@ -1,0 +1,14 @@
+import requests
+
+url = "https://api.exemplo.com/saude"
+
+headers = {}
+
+response = requests.request(
+    "HEAD",
+    url,
+    headers=headers,
+    allow_redirects=False,
+)
+
+print(response.text)

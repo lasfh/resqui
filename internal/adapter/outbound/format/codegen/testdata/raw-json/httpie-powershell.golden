@@ -1,0 +1,8 @@
+http.exe '--raw={
+  "nome": "Zé",
+  "ativo": true
+}' POST 'https://api.exemplo.com/v1/itens' `
+  'Content-Type:application/json' `
+  'X-Repetido:um' `
+  'X-Repetido:dois' `
+  'X-Vazio;'

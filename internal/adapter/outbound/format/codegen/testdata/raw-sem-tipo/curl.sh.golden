@@ -1,0 +1,3 @@
+curl --request PATCH 'https://api.exemplo.com/v1/itens/1' \
+  --header 'Content-Type:' \
+  --data-raw '@arquivo-que-nao-deve-ser-lido'

@@ -1,0 +1,252 @@
+{
+  "format": "resqui/collection@2",
+  "name": "Loja",
+  "description": "API da loja",
+  "auth": {
+    "type": "oauth2",
+    "params": {
+      "accessToken": "{{token}}",
+      "clientSecret": "{{segredo}}",
+      "grant_type": "client_credentials"
+    }
+  },
+  "headers": [
+    {
+      "key": "X-Loja",
+      "value": "1",
+      "enabled": true
+    }
+  ],
+  "variables": [
+    {
+      "key": "host",
+      "value": "http://loja",
+      "enabled": true
+    },
+    {
+      "key": "segredo",
+      "value": "{{vem-do-ambiente}}",
+      "description": "chave do cliente",
+      "enabled": true,
+      "secret": true
+    }
+  ],
+  "options": {
+    "timeoutSeconds": 7,
+    "followRedirects": false,
+    "skipTlsVerify": true,
+    "httpVersion": "http2",
+    "cookieJar": true
+  },
+  "scripts": {
+    "preRequest": "pm.variables.set('a', 1)",
+    "test": "pm.test('ok', () =\u003e {})"
+  },
+  "environments": [
+    {
+      "name": "prod",
+      "variables": [
+        {
+          "key": "host",
+          "value": "https://loja",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "mocks": [
+    {
+      "name": "listar",
+      "method": "GET",
+      "path": "/velhos",
+      "status": 200,
+      "body": "[]",
+      "contentType": "application/json",
+      "enabled": true
+    },
+    {
+      "name": "criar",
+      "method": "POST",
+      "path": "/velhos",
+      "status": 200,
+      "contentType": "application/json",
+      "kind": "code",
+      "code": "function handle(req, ctx) {\n  ctx.state.velhos.push(req.body)\n  return {status: 201, body: req.body}\n}",
+      "enabled": false
+    }
+  ],
+  "mockSeed": "{\"velhos\":[]}",
+  "flows": [
+    {
+      "name": "Comprar",
+      "steps": [
+        {
+          "request": "Buscar pedido",
+          "captures": [
+            {
+              "var": "id",
+              "from": "body",
+              "path": "dados.id"
+            }
+          ]
+        },
+        {
+          "request": "Pedidos/Antigos/Listar",
+          "name": "Conferir",
+          "delayMs": 5
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "type": "request",
+      "name": "Buscar pedido",
+      "description": "Consulta um pedido.",
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        }
+      ],
+      "method": "POST",
+      "url": "{{host}}/lojas/:loja/graphql",
+      "query": [
+        {
+          "key": "q",
+          "value": "1",
+          "description": "busca",
+          "enabled": true
+        }
+      ],
+      "pathVariables": [
+        {
+          "key": "loja",
+          "value": "42",
+          "description": "id da loja",
+          "enabled": true
+        }
+      ],
+      "cookies": [
+        {
+          "key": "sessao",
+          "value": "{{sessao}}",
+          "enabled": true
+        }
+      ],
+      "body": {
+        "mode": "graphql",
+        "graphql": {
+          "query": "query P($id: ID!) { pedido(id: $id) { total } }",
+          "variables": "{\"id\": {{pedidoId}}}",
+          "operationName": "P"
+        }
+      },
+      "auth": {
+        "type": "apikey",
+        "key": "X-Chave",
+        "apiValue": "{{chave}}",
+        "in": "header"
+      },
+      "scripts": {
+        "preRequest": "console.log('antes')"
+      },
+      "options": {
+        "timeoutSeconds": 3,
+        "followRedirects": true
+      },
+      "examples": [
+        {
+          "name": "achado",
+          "status": 200,
+          "statusText": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": "{\"total\": 10}",
+          "language": "json",
+          "method": "POST",
+          "url": "http://loja/lojas/42/graphql"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Pedidos",
+      "description": "tudo de pedidos",
+      "headers": [
+        {
+          "key": "X-Pasta",
+          "value": "p",
+          "enabled": false
+        }
+      ],
+      "auth": {
+        "type": "digest",
+        "username": "{{u}}",
+        "password": "{{s}}",
+        "params": {
+          "algorithm": "MD5",
+          "realm": "loja"
+        }
+      },
+      "scripts": {
+        "test": "pm.expect(1).to.equal(1)"
+      },
+      "children": [
+        {
+          "type": "folder",
+          "name": "Antigos",
+          "auth": {
+            "type": "inherit"
+          },
+          "children": [
+            {
+              "type": "request",
+              "name": "Listar",
+              "method": "GET",
+              "url": "{{host}}/velhos",
+              "body": {
+                "mode": "none"
+              },
+              "auth": {
+                "type": "none"
+              }
+            }
+          ]
+        },
+        {
+          "type": "request",
+          "name": "Enviar anexo",
+          "method": "PUT",
+          "url": "{{host}}/anexos",
+          "body": {
+            "mode": "multipart",
+            "fields": [
+              {
+                "key": "meta",
+                "value": "{\"a\":1}",
+                "contentType": "application/json",
+                "enabled": true
+              },
+              {
+                "key": "arquivo",
+                "type": "file",
+                "fileId": "f-123",
+                "enabled": true
+              }
+            ]
+          },
+          "auth": {
+            "type": "inherit"
+          }
+        }
+      ]
+    }
+  ]
+}

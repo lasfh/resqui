@@ -1,0 +1,15 @@
+const axios = require("axios");
+
+const data = "@arquivo-que-nao-deve-ser-lido";
+
+const config = {
+  method: "patch",
+  url: "https://api.exemplo.com/v1/itens/1",
+  data: data,
+  maxBodyLength: Infinity,
+  maxRedirects: 0,
+};
+
+axios.request(config)
+  .then((response) => console.log(JSON.stringify(response.data)))
+  .catch((error) => console.error(error));

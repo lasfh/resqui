@@ -1,0 +1,21 @@
+{
+  "extension.description": "Resqui inside the editor: the full app in a tab, and Swagger/OpenAPI documents synced as read-only collections.",
+  "command.open": "Open interface",
+  "command.openDocument": "Open API document",
+  "command.refreshDocs": "Refresh API documents",
+  "command.restart": "Restart server",
+  "command.showLog": "Show log",
+  "view.documents": "API documents",
+  "view.documents.empty": "No Swagger or OpenAPI document was found in this workspace.\nResqui looks for files named like swagger, openapi, api-docs or apidocs, and checks every JSON or YAML file you open in the editor.\n[Open Resqui](command:resqui.open)\n[Search again](command:resqui.refreshDocs)",
+  "view.documents.detectOff": "API document detection is turned off.\n[Open settings](command:workbench.action.openSettings?%5B%22resqui.docs.detect%22%5D)\n[Open Resqui](command:resqui.open)",
+  "config.binaryPath": "Path to the `resqui` executable. When empty, the extension looks for `bin/resqui` inside the extension, then `resqui` in `PATH`, then `/Applications/Resqui.app` on macOS. Only the user setting counts: a workspace cannot change it.",
+  "config.databasePath": "Path to the Resqui database file. When empty, each workspace gets its own database in the extension storage. Only the user setting counts: a workspace cannot change it.",
+  "config.docs.detect": "Look for Swagger and OpenAPI documents in the workspace and list them in the Resqui view.",
+  "config.docs.notify": "Offer once per workspace to open the API documents that were found.",
+  "config.codeLens.enabled": "Show a \"Test in Resqui\" CodeLens above each operation in Swagger and OpenAPI documents.",
+  "config.followEditorTheme": "Try to adapt Resqui's interface colors to the active VS Code color theme.",
+  "config.autoStart": "When to automatically start the Resqui server in the background when opening a workspace (so MCP clients can discover it immediately).",
+  "config.autoStart.always": "Always start in the background when a workspace folder is open.",
+  "config.autoStart.whenUsed": "Start in the background only if this workspace has already used Resqui.",
+  "config.autoStart.never": "Do not start automatically; only start when opening the interface or a document."
+}

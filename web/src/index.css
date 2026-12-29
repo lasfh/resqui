@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Paleta base neutra com um acento âmbar/teal próprio do resqui. */
+/* Os controles nativos (caixas de seleção, rádios, barras de rolagem, o
+   seletor de data) seguem o tema da interface, e não o do sistema: com o
+   sistema escuro e a interface clara, eles sairiam escuros sobre o fundo
+   claro. O `.dark` vem depois e, com a mesma especificidade, vale por cima. */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+
+  --background: oklch(0.995 0.002 250);
+  --foreground: oklch(0.21 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.012 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.012 260);
+
+  --primary: oklch(0.5 0.13 195);
+  --primary-foreground: oklch(0.99 0.005 195);
+  --secondary: oklch(0.965 0.005 250);
+  --secondary-foreground: oklch(0.28 0.014 260);
+  --muted: oklch(0.965 0.005 250);
+  --muted-foreground: oklch(0.53 0.014 260);
+  --accent: oklch(0.955 0.014 195);
+  --accent-foreground: oklch(0.3 0.05 195);
+
+  --destructive: oklch(0.58 0.21 27);
+  --destructive-foreground: oklch(0.99 0.005 27);
+
+  --border: oklch(0.915 0.006 260);
+  --input: oklch(0.915 0.006 260);
+  --ring: oklch(0.55 0.13 195);
+
+  --sidebar: oklch(0.975 0.004 250);
+  --sidebar-foreground: oklch(0.21 0.012 260);
+  --sidebar-border: oklch(0.91 0.006 260);
+
+  /* Cores por verbo HTTP, usadas na árvore e nas abas. Elas e as de estado
+     colorem texto pequeno (o verbo de 10px na árvore, avisos de 11px), e por
+     isso ficam escuras o bastante para passar de 4,5:1 (WCAG AA) sobre o
+     fundo e sobre o item escolhido. */
+  --method-get: oklch(0.5 0.15 155);
+  --method-post: oklch(0.53 0.16 75);
+  --method-put: oklch(0.53 0.15 250);
+  --method-patch: oklch(0.54 0.16 300);
+  --method-delete: oklch(0.55 0.2 25);
+  --method-other: oklch(0.54 0.02 260);
+
+  /* Estados de resposta. */
+  --status-ok: oklch(0.5 0.15 155);
+  --status-warn: oklch(0.53 0.16 75);
+  --status-error: oklch(0.55 0.2 25);
+
+  /* Realce de sintaxe. */
+  --code-key: oklch(0.47 0.16 262);
+  --code-string: oklch(0.46 0.13 152);
+  --code-number: oklch(0.53 0.15 52);
+  --code-boolean: oklch(0.5 0.19 305);
+  --code-null: oklch(0.53 0.11 305);
+  --code-tag: oklch(0.47 0.16 262);
+  --code-attr: oklch(0.53 0.15 52);
+  --code-comment: oklch(0.6 0.02 260);
+  --code-keyword: oklch(0.5 0.19 305);
+  --code-punctuation: oklch(0.58 0.02 260);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121314;
+  --foreground: #e6e7e9;
+  --card: #171819;
+  --card-foreground: #e6e7e9;
+  --popover: #1e1f21;
+  --popover-foreground: #e6e7e9;
+
+  --primary: oklch(0.72 0.12 195);
+  --primary-foreground: #0d1a1c;
+  --secondary: #222325;
+  --secondary-foreground: #e6e7e9;
+  --muted: #202123;
+  --muted-foreground: #96989d;
+  --accent: #27292c;
+  --accent-foreground: #f2f3f5;
+
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.17 0.02 25);
+
+  --border: #28292b;
+  --input: #2c2d30;
+  --ring: oklch(0.72 0.12 195);
+
+  --sidebar: #191a1b;
+  --sidebar-foreground: #e6e7e9;
+  --sidebar-border: #262729;
+
+  --method-get: oklch(0.72 0.15 155);
+  --method-post: oklch(0.78 0.15 75);
+  --method-put: oklch(0.72 0.14 250);
+  --method-patch: oklch(0.72 0.15 300);
+  --method-delete: oklch(0.7 0.18 25);
+  --method-other: oklch(0.7 0.02 260);
+
+  --status-ok: oklch(0.72 0.15 155);
+  --status-warn: oklch(0.78 0.15 75);
+  --status-error: oklch(0.7 0.18 25);
+
+  --code-key: oklch(0.78 0.12 255);
+  --code-string: oklch(0.78 0.13 155);
+  --code-number: oklch(0.82 0.13 68);
+  --code-boolean: oklch(0.79 0.13 305);
+  --code-null: oklch(0.72 0.08 305);
+  --code-tag: oklch(0.78 0.12 255);
+  --code-attr: oklch(0.82 0.13 68);
+  --code-comment: oklch(0.62 0.02 260);
+  --code-keyword: oklch(0.79 0.13 305);
+  --code-punctuation: oklch(0.66 0.02 260);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-status-ok: var(--status-ok);
+  --color-status-warn: var(--status-warn);
+  --color-status-error: var(--status-error);
+
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+  /* Barras de rolagem discretas: a interface tem muitos painéis. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+    background-clip: content-box;
+  }
+}
+
+/* Realce de sintaxe, aplicado por atributo data-token. */
+[data-token='key'] { color: var(--code-key); }
+[data-token='string'] { color: var(--code-string); }
+[data-token='number'] { color: var(--code-number); }
+[data-token='boolean'] { color: var(--code-boolean); font-weight: 500; }
+[data-token='null'] { color: var(--code-null); font-style: italic; }
+[data-token='tag'] { color: var(--code-tag); }
+[data-token='attr'] { color: var(--code-attr); }
+[data-token='comment'] { color: var(--code-comment); font-style: italic; }
+[data-token='keyword'] { color: var(--code-keyword); font-weight: 500; }
+[data-token='punctuation'] { color: var(--code-punctuation); }
+/* `pm` num script e os escalares do GraphQL: o ponto de partida de quase toda
+   linha, com a cor das chaves para ser achado de relance. */
+[data-token='builtin'] { color: var(--code-key); font-weight: 500; }
+/* A regex tem cor própria, e não a de string: o que há dentro dela é outra
+   linguagem. */
+[data-token='regex'] { color: var(--code-attr); }
+
+/* Variáveis: destacadas onde quer que apareçam, inclusive dentro de strings.
+   A desconhecida ganha o tom de alerta porque segue literal na requisição. */
+[data-token='variable'] {
+  color: var(--primary);
+  background-color: color-mix(in oklch, var(--primary) 14%, transparent);
+  border-radius: 3px;
+  font-weight: 500;
+}
+/* A dinâmica ({{$guid}}) tem o violeta do campo de uma linha (REALCE_DINAMICA,
+   em lib/variables.ts): o valor é gerado na execução, não vem de um escopo. */
+[data-token='variable-dinamica'] {
+  color: var(--color-violet-700);
+  background-color: color-mix(in oklch, var(--color-violet-500) 15%, transparent);
+  border-radius: 3px;
+  font-weight: 500;
+}
+.dark [data-token='variable-dinamica'] { color: var(--color-violet-300); }
+[data-token='variable-desconhecida'] {
+  color: var(--destructive);
+  background-color: color-mix(in oklch, var(--destructive) 12%, transparent);
+  border-radius: 3px;
+  font-weight: 500;
+}
+
+/* Rótulo de um evento SSE, colorido por tipo. O ping é o batimento que mantém
+   a conexão viva: fica legível, mas apagado, para não competir com o conteúdo
+   numa lista que rola sozinha. */
+.event-label {
+  color: var(--muted-foreground);
+  background-color: color-mix(in oklch, var(--muted-foreground) 12%, transparent);
+}
+.event-label[data-kind='message'] {
+  color: var(--primary);
+  background-color: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+.event-label[data-kind='error'] {
+  color: var(--status-error);
+  background-color: color-mix(in oklch, var(--status-error) 14%, transparent);
+}
+.event-label[data-kind='done'] {
+  color: var(--status-ok);
+  background-color: color-mix(in oklch, var(--status-ok) 14%, transparent);
+}
+.event-label[data-kind='custom'] {
+  color: var(--status-warn);
+  background-color: color-mix(in oklch, var(--status-warn) 14%, transparent);
+}
+
+/* Direção de uma mensagem de WebSocket: o que sai daqui e o que chega. */
+.event-label[data-kind='out'] {
+  color: var(--method-post);
+  background-color: color-mix(in oklch, var(--method-post) 14%, transparent);
+}
+.event-label[data-kind='in'] {
+  color: var(--method-get);
+  background-color: color-mix(in oklch, var(--method-get) 14%, transparent);
+}
+
+/* Cor do verbo HTTP, aplicada por atributo data-method. */
+.method-color[data-method="GET"] { color: var(--method-get); }
+.method-color[data-method="POST"] { color: var(--method-post); }
+.method-color[data-method="PUT"] { color: var(--method-put); }
+.method-color[data-method="PATCH"] { color: var(--method-patch); }
+.method-color[data-method="DELETE"] { color: var(--method-delete); }
+.method-color[data-method="HEAD"],
+.method-color[data-method="OPTIONS"] { color: var(--method-other); }
+/* WS e GQL não são verbos HTTP: são a sigla do protocolo, no selo da aba,
+   quando ele diz mais que o verbo (lib/protocolo.ts). */
+.method-color[data-method="WS"],
+.method-color[data-method="GQL"],
+.method-color[data-method="GRPC"],
+.method-color[data-method="gRPC"] { color: var(--primary); }

@@ -1,0 +1,3 @@
+http GET 'https://api.exemplo.com/v1/itens?busca=a%20b&pagina=2' \
+  'Accept:application/json' \
+  'Authorization:Bearer abc.def'

@@ -1,0 +1,21 @@
+{
+  "extension.description": "O Resqui dentro do editor: a aplicação completa numa aba e documentos Swagger/OpenAPI sincronizados como coleções somente leitura.",
+  "command.open": "Abrir interface",
+  "command.openDocument": "Abrir documento de API",
+  "command.refreshDocs": "Atualizar documentos de API",
+  "command.restart": "Reiniciar servidor",
+  "command.showLog": "Mostrar log",
+  "view.documents": "Documentos de API",
+  "view.documents.empty": "Nenhum documento Swagger ou OpenAPI foi encontrado neste workspace.\nO Resqui procura arquivos com nomes como swagger, openapi, api-docs ou apidocs, e confere todo arquivo JSON ou YAML que você abrir no editor.\n[Abrir o Resqui](command:resqui.open)\n[Procurar de novo](command:resqui.refreshDocs)",
+  "view.documents.detectOff": "A detecção de documentos de API está desligada.\n[Abrir configurações](command:workbench.action.openSettings?%5B%22resqui.docs.detect%22%5D)\n[Abrir o Resqui](command:resqui.open)",
+  "config.binaryPath": "Caminho do executável `resqui`. Vazio: a extensão procura `bin/resqui` dentro da extensão, depois `resqui` no `PATH`, depois `/Applications/Resqui.app` no macOS. Só vale a configuração do usuário: um workspace não pode mudá-la.",
+  "config.databasePath": "Caminho do arquivo de banco do Resqui. Vazio: cada workspace tem o próprio banco, no armazenamento da extensão. Só vale a configuração do usuário: um workspace não pode mudá-la.",
+  "config.docs.detect": "Procurar documentos Swagger e OpenAPI no workspace e listá-los no painel do Resqui.",
+  "config.docs.notify": "Oferecer, uma vez por workspace, abrir os documentos de API encontrados.",
+  "config.codeLens.enabled": "Mostrar o CodeLens \"Testar no Resqui\" acima de cada operação em documentos Swagger e OpenAPI.",
+  "config.followEditorTheme": "Tenta adaptar as cores da interface do Resqui ao tema de cores ativo do VS Code.",
+  "config.autoStart": "Quando iniciar automaticamente o servidor do Resqui em segundo plano ao abrir um workspace (para que clientes MCP o encontrem imediatamente).",
+  "config.autoStart.always": "Sempre iniciar em segundo plano quando houver uma pasta de workspace aberta.",
+  "config.autoStart.whenUsed": "Iniciar em segundo plano apenas se este workspace já tiver usado o Resqui.",
+  "config.autoStart.never": "Não iniciar automaticamente; subir apenas ao abrir a interface ou um documento."
+}

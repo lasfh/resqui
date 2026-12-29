@@ -1,0 +1,3 @@
+http $'--raw=a\'b"c\\d $HOME `id` $(id) \x21x\nlinha 2\tcol\r\nçã 😀 \xE2\x80\xAEfim' PUT 'https://api.exemplo.com/v1/itens/1?x='\''y'\''' \
+  'X-Hostil:a'\''b"c\d $HOME `id` çã' \
+  'Content-Type:text/plain'

@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: Petstore
+  version: 1.0.0
+  description: Documento de exemplo para os testes da extensão.
+servers:
+  - url: http://localhost:8080/v1
+paths:
+  /pets:
+    get:
+      summary: Lista os pets
+      operationId: listarPets
+      responses:
+        "200":
+          description: Lista de pets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Pet"
+    post:
+      summary: Cadastra um pet
+      operationId: cadastrarPet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet"
+      responses:
+        "201":
+          description: Criado
+  /pets/{id}:
+    get:
+      summary: Busca um pet
+      operationId: buscarPet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: O pet
+        "404":
+          description: Não encontrado
+components:
+  schemas:
+    Pet:
+      type: object
+      required: [id, nome]
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string

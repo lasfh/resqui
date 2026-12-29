@@ -1,0 +1,19 @@
+using System;
+using System.Net;
+using System.Net.Http;
+
+var handler = new HttpClientHandler
+{
+    AllowAutoRedirect = true,
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,
+};
+var client = new HttpClient(handler);
+client.Timeout = TimeSpan.FromSeconds(30);
+
+var request = new HttpRequestMessage(new HttpMethod("DELETE"), "http://localhost:8080/v1/itens/1");
+request.Version = HttpVersion.Version20;
+request.VersionPolicy = HttpVersionPolicy.RequestVersionExact;
+request.Headers.TryAddWithoutValidation("Host", "api.interna");
+
+var response = await client.SendAsync(request);
+Console.WriteLine(await response.Content.ReadAsStringAsync());

@@ -1,0 +1,9 @@
+POST https://api.exemplo.test/v1/mensagens
+nome: api.exemplo.test/v1/mensagens
+header Content-Type: "application/json"
+auth: bearer
+  token: "{{API_KEY}}"
+corpo: raw
+  tipo: json
+  texto: "{\n  \"para\": \"ana@exemplo.test\",\n  \"texto\": \"Custa $5 e não é variável\"\n}\n"
+aviso: Variáveis do shell viraram variáveis do Resqui e precisam ser definidas: {{API_KEY}}.

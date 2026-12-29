@@ -1,0 +1,274 @@
+{
+	"info": {
+		"_postman_id": "6f1d2c3b-e2e0-4a8b-9c1d-000000000e2e",
+		"name": "Auditoria de ponta a ponta",
+		"description": "Junta, numa coleção só, o que a compatibilidade com o Postman cobre: scripts nos três níveis, cinco escopos, aninhadas, dinâmicas, variável de caminho, GraphQL, JSON com comentário, auth herdada de pasta e de coleção e exemplos.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [{ "key": "token", "value": "{{tokenColecao}}", "type": "string" }]
+	},
+	"event": [
+		{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+			"pm.request.headers.add({ key: 'X-Pre-Colecao', value: pm.variables.replaceIn('{{soColecao}}') });"
+		] } },
+		{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+			"pm.test('coleção: sem erro de servidor', function () { pm.expect(pm.response.code).to.be.below(500); });"
+		] } }
+	],
+	"variable": [
+		{ "key": "baseUrl", "value": "http://{{hostAlvo}}", "type": "string" },
+		{ "key": "escopo", "value": "colecao", "type": "string" },
+		{ "key": "cg", "value": "colecao", "type": "string" },
+		{ "key": "soColecao", "value": "c", "type": "string" },
+		{ "key": "aninhada", "value": "n-{{escopo}}", "type": "string" },
+		{ "key": "apiVersao", "value": "v1", "type": "string" },
+		{ "key": "tokenColecao", "value": "tok-colecao-e2e-123", "type": "string" },
+		{ "key": "segredoColecao", "value": "segredo-colecao-e2e", "type": "secret" }
+	],
+	"item": [
+		{
+			"name": "Basicos",
+			"event": [
+				{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.variables.set('pastaPre', 'sim');"] } },
+				{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+					"tests['pasta: legado ' + pm.info.requestName] = responseCode.code === 200;"
+				] } }
+			],
+			"item": [
+				{
+					"name": "Escopos",
+					"event": [
+						{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+							"var j = pm.response.json();",
+							"pm.test('escopos: o enviado é o que o script vê', function () {",
+							"  pm.expect(j.query.escopo[0]).to.eql(pm.variables.get('escopo'));",
+							"  pm.expect(j.query.g[0]).to.eql('global');",
+							"  pm.expect(j.query.cg[0]).to.eql('colecao');",
+							"});",
+							"pm.test('escopos: dinâmicas geram valor', function () {",
+							"  pm.expect(j.headers['X-Guid'][0]).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);",
+							"  pm.expect(Number(j.headers['X-Rand'][0])).to.be.a('number');",
+							"});",
+							"pm.environment.set('salvoAmbiente', j.path);",
+							"pm.globals.set('salvoGlobal', 'g-' + j.query.escopo[0]);",
+							"pm.collectionVariables.set('salvoColecao', 'c-' + j.query.escopo[0]);"
+						] } }
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "X-Guid", "value": "{{$guid}}" },
+							{ "key": "X-Rand", "value": "{{$randomInt}}" },
+							{ "key": "X-Desligado", "value": "nao-vai", "disabled": true }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/{{apiVersao}}/escopos?escopo={{escopo}}&g={{soGlobal}}&cg={{cg}}&c={{soColecao}}&a={{soAmbiente}}&aninhada={{aninhada}}&p={{pastaPre}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["{{apiVersao}}", "escopos"],
+							"query": [
+								{ "key": "escopo", "value": "{{escopo}}" },
+								{ "key": "g", "value": "{{soGlobal}}" },
+								{ "key": "cg", "value": "{{cg}}" },
+								{ "key": "c", "value": "{{soColecao}}" },
+								{ "key": "a", "value": "{{soAmbiente}}" },
+								{ "key": "aninhada", "value": "{{aninhada}}" },
+								{ "key": "p", "value": "{{pastaPre}}" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Local vence",
+					"event": [
+						{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.variables.set('escopo', 'local');"] } },
+						{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+							"pm.test('local vence os outros escopos', function () { pm.expect(pm.response.json().query.escopo[0]).to.eql('local'); });"
+						] } }
+					],
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/local?escopo={{escopo}}&aninhada={{aninhada}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["local"],
+							"query": [
+								{ "key": "escopo", "value": "{{escopo}}" },
+								{ "key": "aninhada", "value": "{{aninhada}}" }
+							]
+						}
+					}
+				},
+				{
+					"name": "Caminho e GraphQL",
+					"event": [
+						{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+							"var j = pm.response.json();",
+							"pm.test('graphql: variáveis interpretadas', function () { pm.expect(JSON.parse(j.body).variables.id).to.eql(7); });",
+							"pm.test('caminho: variável trocada', function () { pm.expect(j.path).to.eql('/users/a-42/gql'); });"
+						] } }
+					],
+					"request": {
+						"method": "POST",
+						"body": {
+							"mode": "graphql",
+							"graphql": { "query": "query Usuario($id: Int) { usuario(id: $id) { nome } }", "variables": "{\"id\": {{numero}}}" }
+						},
+						"url": {
+							"raw": "{{baseUrl}}/users/:userId/gql",
+							"host": ["{{baseUrl}}"],
+							"path": ["users", ":userId", "gql"],
+							"variable": [{ "key": "userId", "value": "{{soAmbiente}}-42", "description": "id do usuário" }]
+						}
+					}
+				},
+				{
+					"name": "JSON com comentario",
+					"event": [
+						{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+							"pm.test('json: comentários removidos', function () { pm.expect(JSON.parse(pm.response.json().body)).to.eql({ url: 'http://exemplo//caminho', n: 7 }); });"
+						] } }
+					],
+					"request": {
+						"method": "POST",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  // comentário de linha\n  \"url\": \"http://exemplo//caminho\", /* bloco */\n  \"n\": {{numero}}\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": { "raw": "{{baseUrl}}/json", "host": ["{{baseUrl}}"], "path": ["json"] }
+					}
+				},
+				{
+					"name": "sendRequest e cookies",
+					"event": [
+						{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+							"pm.sendRequest(pm.variables.replaceIn('{{baseUrl}}/aux'), function (err, res) {",
+							"  pm.variables.set('doAux', err ? 'erro' : res.json().valor);",
+							"});"
+						] } },
+						{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+							"pm.test('sendRequest: valor chegou ao envio', function () { pm.expect(pm.response.json().query.aux[0]).to.eql('valor-aux'); });",
+							"pm.test('cookies: o servidor mandou sid', function () { pm.expect(pm.cookies.get('sid')).to.eql('abc123'); });"
+						] } }
+					],
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/login?aux={{doAux}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["login"],
+							"query": [{ "key": "aux", "value": "{{doAux}}" }]
+						}
+					}
+				},
+				{
+					"name": "Pulada",
+					"event": [
+						{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.execution.skipRequest();"] } }
+					],
+					"request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/nunca", "host": ["{{baseUrl}}"], "path": ["nunca"] } }
+				}
+			]
+		},
+		{
+			"name": "Exemplos",
+			"item": [
+				{
+					"name": "Com exemplos",
+					"event": [
+						{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+							"pm.test('exemplos: status 200', function () { pm.response.to.have.status(200); });",
+							"if (pm.iterationData.get('fim') === 'sim') { pm.execution.setNextRequest(null); }"
+						] } }
+					],
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/exemplo", "host": ["{{baseUrl}}"], "path": ["exemplo"] } },
+					"response": [
+						{
+							"name": "Sucesso",
+							"originalRequest": { "method": "GET", "url": { "raw": "{{baseUrl}}/exemplo", "host": ["{{baseUrl}}"], "path": ["exemplo"] } },
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [{ "key": "Content-Type", "value": "application/json" }],
+							"body": "{\"ok\": true}"
+						},
+						{
+							"name": "Não encontrado",
+							"status": "Not Found",
+							"code": 404,
+							"header": [{ "key": "Content-Type", "value": "text/plain" }],
+							"body": "nada aqui"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Autenticacao",
+			"item": [
+				{
+					"name": "Basic",
+					"auth": { "type": "basic", "basic": [
+						{ "key": "username", "value": "{{usuario}}", "type": "string" },
+						{ "key": "password", "value": "s3nh@-e2e", "type": "string" }
+					] },
+					"item": [
+						{ "name": "basic herdado", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/auth/basic", "host": ["{{baseUrl}}"], "path": ["auth", "basic"] } } }
+					]
+				},
+				{
+					"name": "ApiKey",
+					"auth": { "type": "apikey", "apikey": [
+						{ "key": "key", "value": "X-Api-Key", "type": "string" },
+						{ "key": "value", "value": "{{chaveApi}}", "type": "string" },
+						{ "key": "in", "value": "header", "type": "string" }
+					] },
+					"item": [
+						{ "name": "apikey herdado", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/auth/apikey", "host": ["{{baseUrl}}"], "path": ["auth", "apikey"] } } },
+						{
+							"name": "apikey query propria",
+							"request": {
+								"auth": { "type": "apikey", "apikey": [
+									{ "key": "key", "value": "api_key", "type": "string" },
+									{ "key": "value", "value": "{{chaveApi}}", "type": "string" },
+									{ "key": "in", "value": "query", "type": "string" }
+								] },
+								"method": "GET",
+								"url": { "raw": "{{baseUrl}}/auth/apikey-query?x=1", "host": ["{{baseUrl}}"], "path": ["auth", "apikey-query"], "query": [{ "key": "x", "value": "1" }] }
+							}
+						}
+					]
+				},
+				{
+					"name": "Digest",
+					"auth": { "type": "digest", "digest": [
+						{ "key": "username", "value": "dig-e2e", "type": "string" },
+						{ "key": "password", "value": "dig-senha-e2e", "type": "string" },
+						{ "key": "algorithm", "value": "MD5", "type": "string" }
+					] },
+					"item": [
+						{ "name": "digest herdado", "request": { "method": "GET", "url": { "raw": "{{digestUrl}}/dir/index.html", "host": ["{{digestUrl}}"], "path": ["dir", "index.html"] } } }
+					]
+				},
+				{
+					"name": "OAuth2",
+					"auth": { "type": "oauth2", "oauth2": [
+						{ "key": "grant_type", "value": "client_credentials", "type": "string" },
+						{ "key": "accessTokenUrl", "value": "{{urlToken}}", "type": "string" },
+						{ "key": "clientId", "value": "cliente-e2e", "type": "string" },
+						{ "key": "clientSecret", "value": "{{segredoCliente}}", "type": "string" },
+						{ "key": "addTokenTo", "value": "header", "type": "string" },
+						{ "key": "client_authentication", "value": "body", "type": "string" }
+					] },
+					"item": [
+						{ "name": "oauth2 herdado", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/auth/oauth2", "host": ["{{baseUrl}}"], "path": ["auth", "oauth2"] } } }
+					]
+				},
+				{ "name": "colecao herdada", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/auth/bearer", "host": ["{{baseUrl}}"], "path": ["auth", "bearer"] } } },
+				{ "name": "sem auth", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": { "raw": "{{baseUrl}}/auth/nenhuma", "host": ["{{baseUrl}}"], "path": ["auth", "nenhuma"] } } }
+			]
+		}
+	]
+}

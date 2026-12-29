@@ -1,0 +1,10 @@
+PUT https://api.exemplo.test/v1/clientes/7
+nome: api.exemplo.test/v1/clientes/7
+header Content-Type: "application/json"
+auth: bearer
+  token: "{{API_TOKEN}}"
+corpo: raw
+  tipo: json
+  texto: "{\"nome\": \"Ana\", \"pasta\": \"C:\\\\dados\"}"
+aviso: O comando está no estilo do cmd do Windows: a conversão das aspas e das barras invertidas é aproximada, confira o corpo e os headers.
+aviso: Variáveis do shell viraram variáveis do Resqui e precisam ser definidas: {{API_TOKEN}}.

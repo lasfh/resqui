@@ -1,0 +1,3 @@
+http.exe "--raw=a'b`"c\d `$HOME ``id`` `$(id) !x`nlinha 2`tcol`r`nçã 😀 `u{202E}fim" PUT 'https://api.exemplo.com/v1/itens/1?x=''y''' `
+  'X-Hostil:a''b"c\d $HOME `id` çã' `
+  'Content-Type:text/plain'

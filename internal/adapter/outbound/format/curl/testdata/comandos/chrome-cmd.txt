@@ -1,0 +1,8 @@
+curl ^"https://loja.exemplo.test/api/pedidos?pagina=1^&busca=caf^%^C3^%^A9^%^20forte^" ^
+  -H ^"accept: application/json^" ^
+  -H ^"content-type: application/json^" ^
+  -b ^"sid=s^%^3Aabc123; tema=escuro^" ^
+  -H ^"sec-ch-ua: ^\^"Chromium^\^";v=^\^"131^\^", ^\^"Not_A Brand^\^";v=^\^"24^\^"^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36^" ^
+  --data-raw ^"^{^\^"cliente^\^":^\^"Sant'Anna^\^",^\^"desconto^\^":^\^"50^%^\^",^\^"pasta^\^":^\^"C:^\^\^\^\dados^\^",^\^"obs^\^":^\^"linha 1^\^\nlinha 2^\^",^\^"menor^\^":^\^"1 ^< 2 ^& 3 ^> 2^\^"^}^" ^
+  --compressed

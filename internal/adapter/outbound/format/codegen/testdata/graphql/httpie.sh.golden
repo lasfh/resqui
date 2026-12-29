@@ -1,0 +1,2 @@
+http '--raw={"query":"query { usuario(id: \"1\") { nome } }","variables":{}}' POST 'https://api.exemplo.com/graphql' \
+  'Content-Type:application/json'

@@ -1,0 +1,9 @@
+$ curl https://api.exemplo.test/v1/mensagens \
+    --header "Content-Type: application/json" \
+    --header "Authorization: Bearer $API_KEY" \
+    --data-binary @- <<'JSON'
+{
+  "para": "ana@exemplo.test",
+  "texto": "Custa $5 e não é variável"
+}
+JSON

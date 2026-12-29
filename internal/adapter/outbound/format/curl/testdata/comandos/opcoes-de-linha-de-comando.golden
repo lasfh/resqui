@@ -1,0 +1,12 @@
+GET https://api.exemplo.test/v1/relatorios?de=2026-01-01&ate=2026-01-31
+nome: api.exemplo.test/v1/relatorios
+header User-Agent: "robo/2.0"
+header Referer: "https://exemplo.test/origem"
+auth: inherit
+opção timeoutSeconds: 20
+opção followRedirects: true
+opção skipTlsVerify: true
+opção httpVersion: http2
+corpo: none
+aviso: O Resqui não reproduz o proxy do comando: -x.
+aviso: Os certificados indicados no comando não foram importados: --cacert.

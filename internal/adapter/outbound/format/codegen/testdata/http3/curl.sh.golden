@@ -1,0 +1,6 @@
+curl 'https://api.exemplo.com/v1/itens' \
+  --insecure \
+  --http3-only \
+  --max-time 5 \
+  --header 'Content-Type: application/json' \
+  --data-raw '{"a":1}'

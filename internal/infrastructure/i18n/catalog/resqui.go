@@ -1,0 +1,68 @@
+package catalog
+
+import "github.com/lasfh/resqui/internal/domain/i18n"
+
+// Mensagens de cmd/resqui: a ajuda das flags do servidor e do MCP e os erros de
+// subida.
+func init() {
+	i18n.Register(i18n.En, map[string]string{
+		"abre a interface no navegador ao iniciar":                                                               "opens the interface in the browser on startup",
+		"avisar que o servidor está pronto: %w":                                                                  "announce that the server is ready: %w",
+		"caminho do banco SQLite":                                                                                "path of the SQLite database",
+		"caminho do banco, usado para encontrar o arquivo de token ao lado dele":                                 "path of the database, used to find the token file next to it",
+		"deixa a interface ser aberta dentro de outro programa; único valor aceito: vscode":                      "lets the interface be embedded in another program; the only accepted value is vscode",
+		"desliga a exigência de token; só faça isso em rede isolada":                                             "turns off the token requirement; only do this on an isolated network",
+		"endereço da instância do Resqui a controlar":                                                            "address of the Resqui instance to control",
+		"endereço de escuta (o padrão atende só a própria máquina)":                                              "listening address (the default serves only this machine)",
+		"endereço de escuta fora de localhost recusado (%s); use a opção \"Liberar na rede local\" na interface": "listening address outside localhost refused (%s); use the \"Allow on local network\" option in the interface",
+		"erro: %v":          "error: %v",
+		"escutar em %s: %w": "listen on %s: %w",
+		"idioma do que o Resqui escreve para a pessoa: pt-BR, en ou es (o padrão vem de RESQUI_LANG, LC_ALL, LC_MESSAGES ou LANG)": "language of Resqui's messages: pt-BR, en or es (the default comes from RESQUI_LANG, LC_ALL, LC_MESSAGES or LANG)",
+		"libera o CORS para o servidor de desenvolvimento do Vite (localhost:5173)":                                                "allows CORS for the Vite development server (localhost:5173)",
+		"log detalhado":           "detailed log",
+		"log detalhado no stderr": "detailed log on stderr",
+		"nomes de host aceitos além de localhost e endereços IP, separados por vírgula":                                                                                                              "host names accepted besides localhost and IP addresses, comma-separated",
+		"não mostra o indicador na barra de menu; útil ao rodar em servidor ou CI":                                                                                                                   "does not show the indicator in the menu bar; useful when running on a server or in CI",
+		"para quem sobe o Resqui a partir de outro programa (a extensão do editor): sem indicador, avisa na saída padrão quando está pronto e encerra quando a entrada padrão fecha":                 "for programs that start Resqui (the editor extension): no indicator, announces on standard output when it is ready, and exits when standard input closes",
+		"quantos bytes de um corpo de resposta cabem no resultado de uma ferramenta":                                                                                                                 "how many bytes of a response body fit in a tool result",
+		"registra apenas as ferramentas que não mudam nada, nem no Resqui nem na API sob teste":                                                                                                      "registers only the tools that change nothing, neither in Resqui nor in the API under test",
+		"token de acesso à API (o padrão é a variável RESQUI_TOKEN ou, sem ela, gerar e reaproveitar um automaticamente)":                                                                            "API access token (defaults to the RESQUI_TOKEN variable; without it, one is generated and reused automatically)",
+		"token de acesso à API (o padrão é ler o arquivo guardado ao lado do banco)":                                                                                                                 "API access token (the default is to read the file stored next to the database)",
+		"uso: resqui [opções]     sobe a API e a interface\n     resqui mcp [opções] liga um agente de IA à instância no ar\n                         (veja resqui mcp -h)\n\nopções do servidor:\n": "usage: resqui [options]     starts the API and the interface\n     resqui mcp [options] connects an AI agent to the running instance\n                          (see resqui mcp -h)\n\nserver options:\n",
+		"valor inválido para -embed: %q (aceitos: %s)":                                                                                                                                               "invalid value for -embed: %q (accepted: %s)",
+		"\nvariáveis de ambiente:\n  RESQUI_TOKEN\n    \ttoken de acesso à API quando -token não é dado; não é gravado em disco\n  RESQUI_LANG\n    \tidioma, quando -lang não é dado\n":             "\nenvironment variables:\n  RESQUI_TOKEN\n    \tAPI access token when -token is not given; it is not written to disk\n  RESQUI_LANG\n    \tlanguage, when -lang is not given\n",
+		"caminho da pasta de workspace para escolher a instância do VS Code":                                                                                                                         "workspace folder path used to pick the VS Code instance",
+		"nenhuma instância ativa do Resqui encontrada para o workspace %q":                                                                                                                           "no active Resqui instance found for workspace %q",
+		"pasta de workspace associada a esta instância (pode ser repetida)":                                                                                                                          "workspace folder associated with this instance (can be repeated)",
+	})
+	i18n.Register(i18n.Es, map[string]string{
+		"abre a interface no navegador ao iniciar":                                                               "abre la interfaz en el navegador al iniciar",
+		"avisar que o servidor está pronto: %w":                                                                  "avisar que el servidor está listo: %w",
+		"caminho do banco SQLite":                                                                                "ruta de la base de datos SQLite",
+		"caminho do banco, usado para encontrar o arquivo de token ao lado dele":                                 "ruta de la base de datos, usada para encontrar el archivo del token a su lado",
+		"deixa a interface ser aberta dentro de outro programa; único valor aceito: vscode":                      "permite abrir la interfaz dentro de otro programa; único valor aceptado: vscode",
+		"desliga a exigência de token; só faça isso em rede isolada":                                             "desactiva la exigencia de token; hazlo solo en una red aislada",
+		"endereço da instância do Resqui a controlar":                                                            "dirección de la instancia de Resqui que se va a controlar",
+		"endereço de escuta (o padrão atende só a própria máquina)":                                              "dirección de escucha (la predeterminada atiende solo a esta máquina)",
+		"endereço de escuta fora de localhost recusado (%s); use a opção \"Liberar na rede local\" na interface": "dirección de escucha fuera de localhost rechazada (%s); usa la opción \"Permitir en la red local\" en la interfaz",
+		"erro: %v":          "error: %v",
+		"escutar em %s: %w": "escuchar en %s: %w",
+		"idioma do que o Resqui escreve para a pessoa: pt-BR, en ou es (o padrão vem de RESQUI_LANG, LC_ALL, LC_MESSAGES ou LANG)": "idioma de los mensajes de Resqui: pt-BR, en o es (el predeterminado viene de RESQUI_LANG, LC_ALL, LC_MESSAGES o LANG)",
+		"libera o CORS para o servidor de desenvolvimento do Vite (localhost:5173)":                                                "permite el CORS para el servidor de desarrollo de Vite (localhost:5173)",
+		"log detalhado":           "log detallado",
+		"log detalhado no stderr": "log detallado en stderr",
+		"nomes de host aceitos além de localhost e endereços IP, separados por vírgula":                                                                                                              "nombres de host aceptados además de localhost y direcciones IP, separados por comas",
+		"não mostra o indicador na barra de menu; útil ao rodar em servidor ou CI":                                                                                                                   "no muestra el indicador en la barra de menú; útil al ejecutar en un servidor o en CI",
+		"para quem sobe o Resqui a partir de outro programa (a extensão do editor): sem indicador, avisa na saída padrão quando está pronto e encerra quando a entrada padrão fecha":                 "para programas que inician Resqui (la extensión del editor): sin indicador, avisa en la salida estándar cuando está listo y termina cuando se cierra la entrada estándar",
+		"quantos bytes de um corpo de resposta cabem no resultado de uma ferramenta":                                                                                                                 "cuántos bytes de un cuerpo de respuesta caben en el resultado de una herramienta",
+		"registra apenas as ferramentas que não mudam nada, nem no Resqui nem na API sob teste":                                                                                                      "registra solo las herramientas que no cambian nada, ni en Resqui ni en la API bajo prueba",
+		"token de acesso à API (o padrão é a variável RESQUI_TOKEN ou, sem ela, gerar e reaproveitar um automaticamente)":                                                                            "token de acceso a la API (por defecto, la variable RESQUI_TOKEN; sin ella, se genera uno y se reutiliza automáticamente)",
+		"token de acesso à API (o padrão é ler o arquivo guardado ao lado do banco)":                                                                                                                 "token de acceso a la API (lo predeterminado es leer el archivo guardado junto a la base de datos)",
+		"uso: resqui [opções]     sobe a API e a interface\n     resqui mcp [opções] liga um agente de IA à instância no ar\n                         (veja resqui mcp -h)\n\nopções do servidor:\n": "uso: resqui [opciones]     levanta la API y la interfaz\n     resqui mcp [opciones] conecta un agente de IA a la instancia en marcha\n                           (consulta resqui mcp -h)\n\nopciones del servidor:\n",
+		"valor inválido para -embed: %q (aceitos: %s)":                                                                                                                                               "valor no válido para -embed: %q (aceptados: %s)",
+		"\nvariáveis de ambiente:\n  RESQUI_TOKEN\n    \ttoken de acesso à API quando -token não é dado; não é gravado em disco\n  RESQUI_LANG\n    \tidioma, quando -lang não é dado\n":             "\nvariables de entorno:\n  RESQUI_TOKEN\n    \ttoken de acceso a la API cuando no se indica -token; no se guarda en disco\n  RESQUI_LANG\n    \tidioma, cuando no se indica -lang\n",
+		"caminho da pasta de workspace para escolher a instância do VS Code":                                                                                                                         "ruta de la carpeta del área de trabajo para elegir la instancia de VS Code",
+		"nenhuma instância ativa do Resqui encontrada para o workspace %q":                                                                                                                           "no se encontró ninguna instancia activa de Resqui para el área de trabajo %q",
+		"pasta de workspace associada a esta instância (pode ser repetida)":                                                                                                                          "carpeta del área de trabajo asociada a esta instancia (se puede repetir)",
+	})
+}

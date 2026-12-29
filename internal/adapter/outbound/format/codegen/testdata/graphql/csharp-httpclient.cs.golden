@@ -1,0 +1,18 @@
+using System;
+using System.Net.Http;
+using System.Net.Http.Headers;
+
+var handler = new HttpClientHandler
+{
+    AllowAutoRedirect = false,
+};
+var client = new HttpClient(handler);
+client.Timeout = System.Threading.Timeout.InfiniteTimeSpan;
+
+var request = new HttpRequestMessage(new HttpMethod("POST"), "https://api.exemplo.com/graphql");
+var content = new StringContent("{\"query\":\"query { usuario(id: \\\"1\\\") { nome } }\",\"variables\":{}}");
+content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
+request.Content = content;
+
+var response = await client.SendAsync(request);
+Console.WriteLine(await response.Content.ReadAsStringAsync());

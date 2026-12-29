@@ -1,0 +1,17 @@
+import requests
+
+url = "https://api.exemplo.com/v1/itens?busca=a%20b&pagina=2"
+
+headers = {
+    "Accept": "application/json",
+    "Authorization": "Bearer abc.def",
+}
+
+response = requests.request(
+    "GET",
+    url,
+    headers=headers,
+    allow_redirects=False,
+)
+
+print(response.text)

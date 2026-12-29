@@ -1,0 +1,12 @@
+OkHttpClient client = new OkHttpClient().newBuilder()
+    .followRedirects(false)
+    .followSslRedirects(false)
+    .build();
+MediaType mediaType = null;
+RequestBody body = RequestBody.create("@arquivo-que-nao-deve-ser-lido", mediaType);
+Request request = new Request.Builder()
+    .url("https://api.exemplo.com/v1/itens/1")
+    .method("PATCH", body)
+    .build();
+Response response = client.newCall(request).execute();
+System.out.println(response.body().string());

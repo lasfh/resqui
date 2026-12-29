@@ -1,0 +1,158 @@
+{
+  "info": {
+    "_postman_id": "0f3a1c22-0000-4000-8000-abcdef123456",
+    "name": "Loja API",
+    "description": { "content": "Coleção de exemplo.", "type": "text/markdown" },
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "event": [{ "listen": "prerequest", "script": { "exec": [""] } }],
+  "variable": [
+    { "key": "base_url", "value": "https://api.loja.test", "type": "default" },
+    { "key": "token", "value": "abc123", "type": "string" },
+    { "key": "obsoleta", "value": "x", "disabled": true }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "description": "Login e refresh.",
+      "item": [
+        {
+          "name": "Login",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test(...)"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{chave}}", "type": "text" },
+              { "key": "X-Debug", "value": "1", "disabled": true }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"a@b.c\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Trocar sessão",
+          "request": {
+            "auth": { "type": "basic", "basic": [
+              { "key": "username", "value": "admin" },
+              { "key": "password", "value": "s3cr3t" }
+            ]},
+            "method": "post",
+            "header": [],
+            "body": { "mode": "urlencoded", "urlencoded": [
+              { "key": "grant_type", "value": "refresh" },
+              { "key": "escopo", "value": "tudo", "disabled": true }
+            ]},
+            "url": "http://localhost:9030/v2/exchange"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "V2",
+          "item": [
+            {
+              "name": "Buscar usuários",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.loja.test/v2/users?limit=50",
+                  "protocol": "https",
+                  "host": ["api", "loja", "test"],
+                  "path": ["v2", "users"],
+                  "query": [
+                    { "key": "limit", "value": "50" },
+                    { "key": "search", "value": "", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Buscar por id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://api.loja.test/v2/users/:id/perfil/:secao",
+                  "protocol": "https",
+                  "host": ["api", "loja", "test"],
+                  "path": ["v2", "users", ":id", "perfil", ":secao"],
+                  "variable": [
+                    { "key": "id", "value": "42" },
+                    { "key": "secao", "value": "" }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enviar avatar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": { "mode": "formdata", "formdata": [
+              { "key": "nome", "value": "foto", "type": "text" },
+              { "key": "arquivo", "type": "file", "src": "/tmp/x.png" }
+            ]},
+            "url": { "raw": "https://api.loja.test/v2/users/avatar" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Relatório GraphQL",
+      "request": {
+        "auth": { "type": "apikey", "apikey": [
+          { "key": "key", "value": "X-Chave" },
+          { "key": "value", "value": "{{chave}}" },
+          { "key": "in", "value": "query" }
+        ]},
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query { pedidos { id } }",
+            "variables": "{\"limite\": 10}"
+          }
+        },
+        "url": { "raw": "https://api.loja.test/graphql" }
+      }
+    },
+    {
+      "name": "Sem auth explícita",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "https://api.loja.test/v2/cache" }
+      }
+    },
+    {
+      "name": "Corpo sem language declarada",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{\"a\":1}" },
+        "url": { "raw": "https://api.loja.test/v2/config" }
+      }
+    }
+  ]
+}

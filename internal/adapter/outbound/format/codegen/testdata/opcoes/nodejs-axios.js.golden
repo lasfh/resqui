@@ -1,0 +1,17 @@
+const axios = require("axios");
+const https = require("https");
+
+const config = {
+  method: "delete",
+  url: "http://localhost:8080/v1/itens/1",
+  headers: {
+    "Host": "api.interna",
+  },
+  timeout: 30000,
+  httpsAgent: new https.Agent({ rejectUnauthorized: false }),
+};
+
+// O Axios no Node.js só fala HTTP/1.1.
+axios.request(config)
+  .then((response) => console.log(JSON.stringify(response.data)))
+  .catch((error) => console.error(error));

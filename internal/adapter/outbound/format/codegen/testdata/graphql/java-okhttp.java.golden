@@ -1,0 +1,12 @@
+OkHttpClient client = new OkHttpClient().newBuilder()
+    .followRedirects(false)
+    .followSslRedirects(false)
+    .build();
+MediaType mediaType = MediaType.parse("application/json");
+RequestBody body = RequestBody.create("{\"query\":\"query { usuario(id: \\\"1\\\") { nome } }\",\"variables\":{}}", mediaType);
+Request request = new Request.Builder()
+    .url("https://api.exemplo.com/graphql")
+    .method("POST", body)
+    .build();
+Response response = client.newCall(request).execute();
+System.out.println(response.body().string());

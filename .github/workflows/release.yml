@@ -1,0 +1,324 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão semântica do release (ex.: 0.1.0)"
+        required: true
+        default: "0.1.0"
+        type: string
+      publish_extensions:
+        description: "Publicar .vsix no VS Code Marketplace (OIDC) e Open VSX (se OVSX_PAT estiver configurado)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Validar e compilar interface
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Resolver versão
+        id: meta
+        shell: bash
+        run: |
+          RAW="${{ github.event.inputs.version || github.ref_name }}"
+          VER="$(./packaging/scripts/semver.sh "$RAW")"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Versão resolvida: $VER"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            vscode/package-lock.json
+
+      - name: Frontend (dependências, i18n, testes, lint e build)
+        working-directory: web
+        run: |
+          npm ci
+          npm run --silent i18n:check
+          npm test
+          npm run lint
+          npm run build
+          touch ../internal/infrastructure/assets/dist/.gitkeep
+
+      - name: Extensão VS Code (dependências, tipos e testes)
+        working-directory: vscode
+        run: |
+          npm ci
+          npx tsc -p . --noEmit
+          npm test
+
+      - name: Backend Go (gofmt, vet multiplataforma e testes com -race)
+        run: |
+          make fmt-check
+          go vet ./...
+          GOOS=linux go vet ./...
+          GOOS=windows go vet ./...
+          go test -race -p 1 -timeout 20m -ldflags "-X github.com/lasfh/resqui/cmd/resqui.version=${{ steps.meta.outputs.version }}" ./...
+
+      - name: Publicar assets compilados
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: internal/infrastructure/assets/dist
+          include-hidden-files: true
+          retention-days: 1
+
+  macos:
+    name: macOS (.vsix)
+    runs-on: macos-latest
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goarch: arm64
+            vsix_target: darwin-arm64
+          - goarch: amd64
+            vsix_target: darwin-x64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - name: Baixar assets compilados
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: internal/infrastructure/assets/dist
+
+      - name: Instalar dependências da extensão VS Code
+        working-directory: vscode
+        run: npm ci
+
+      - name: Compilar binário macOS (${{ matrix.goarch }})
+        env:
+          CGO_ENABLED: "1"
+          GOOS: darwin
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          mkdir -p build dist
+          go build -trimpath -ldflags "-s -w -X main.version=${{ needs.prepare.outputs.version }}" -o "build/resqui-darwin-${{ matrix.goarch }}" ./cmd/resqui
+
+      # Temporariamente desabilitado até configurar o Apple Developer ID (assinatura/notarização).
+      # - name: Empacotar .dmg e .app.zip
+      #   env:
+      #     APPLE_SIGN_IDENTITY: ${{ secrets.APPLE_SIGN_IDENTITY }}
+      #   run: |
+      #     ./packaging/scripts/package-macos.sh "build/resqui-darwin-${{ matrix.goarch }}" "${{ matrix.goarch }}" "${{ needs.prepare.outputs.version }}" dist
+
+      - name: Empacotar .vsix (${{ matrix.vsix_target }})
+        run: |
+          ./packaging/scripts/package-vsix.sh "${{ matrix.vsix_target }}" "build/resqui-darwin-${{ matrix.goarch }}" dist "${{ needs.prepare.outputs.version }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-macos-${{ matrix.goarch }}
+          path: dist/*
+          retention-days: 7
+
+  linux:
+    name: Linux (.deb, .rpm, .tar.gz, install.sh, .vsix)
+    runs-on: ubuntu-latest
+    needs: prepare
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - name: Baixar assets compilados
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: internal/infrastructure/assets/dist
+
+      - name: Instalar dependências da extensão VS Code
+        working-directory: vscode
+        run: npm ci
+
+      - name: Instalar nFPM
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.0
+
+      - name: Compilar e empacotar Linux (amd64 e arm64)
+        env:
+          REQUIRE_NFPM: "1"
+        run: |
+          mkdir -p build dist
+          for pair in "amd64:linux-x64" "arm64:linux-arm64"; do
+            goarch="${pair%%:*}"
+            vsix_target="${pair##*:}"
+            CGO_ENABLED=0 GOOS=linux GOARCH="$goarch" go build \
+              -trimpath \
+              -ldflags "-s -w -X main.version=${{ needs.prepare.outputs.version }}" \
+              -o "build/resqui-linux-${goarch}" \
+              ./cmd/resqui
+            ./packaging/scripts/package-linux.sh "build/resqui-linux-${goarch}" "$goarch" "${{ needs.prepare.outputs.version }}" dist
+            ./packaging/scripts/package-vsix.sh "$vsix_target" "build/resqui-linux-${goarch}" dist "${{ needs.prepare.outputs.version }}"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-linux
+          path: dist/*
+          retention-days: 7
+
+  windows:
+    name: Windows (-setup.exe, .zip, .vsix)
+    runs-on: windows-latest
+    needs: prepare
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - name: Baixar assets compilados
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: internal/infrastructure/assets/dist
+
+      - name: Instalar dependências da extensão VS Code
+        working-directory: vscode
+        run: npm ci
+
+      - name: Garantir Inno Setup 6
+        shell: bash
+        run: |
+          if [ -x "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" ] || \
+             [ -x "/c/Program Files/Inno Setup 6/ISCC.exe" ] || \
+             command -v iscc >/dev/null 2>&1 || \
+             command -v ISCC.exe >/dev/null 2>&1; then
+            echo "Inno Setup 6 já instalado."
+          else
+            choco install innosetup --no-progress -y
+          fi
+
+      - name: Compilar e empacotar Windows (amd64 e arm64)
+        shell: bash
+        env:
+          REQUIRE_ISCC: "1"
+        run: |
+          mkdir -p build dist
+          for pair in "amd64:win32-x64" "arm64:win32-arm64"; do
+            goarch="${pair%%:*}"
+            vsix_target="${pair##*:}"
+            CGO_ENABLED=0 GOOS=windows GOARCH="$goarch" go build \
+              -trimpath \
+              -ldflags "-s -w -X main.version=${{ needs.prepare.outputs.version }}" \
+              -o "build/resqui-windows-${goarch}.exe" \
+              ./cmd/resqui
+            ./packaging/scripts/package-windows.sh "build/resqui-windows-${goarch}.exe" "$goarch" "${{ needs.prepare.outputs.version }}" dist
+            ./packaging/scripts/package-vsix.sh "$vsix_target" "build/resqui-windows-${goarch}.exe" dist "${{ needs.prepare.outputs.version }}"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-windows
+          path: dist/*
+          retention-days: 7
+
+  release:
+    name: Publicar Release e extensões
+    runs-on: ubuntu-latest
+    needs: [prepare, macos, linux, windows]
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Reunir todos os artefatos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: packages-*
+          merge-multiple: true
+          path: dist
+
+      - name: Gerar checksums.txt
+        working-directory: dist
+        run: |
+          rm -f checksums.txt
+          tmp="$(mktemp)"
+          sha256sum -- * | sort -k2 > "$tmp"
+          mv "$tmp" checksums.txt
+          cat checksums.txt
+
+      - name: Salvar artefato consolidado
+        uses: actions/upload-artifact@v4
+        with:
+          name: resqui-release-${{ needs.prepare.outputs.version }}
+          path: dist/*
+          retention-days: 14
+
+      - name: Publicar GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*
+
+      - name: Publicar .vsix no VS Code Marketplace
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_extensions == 'true' || github.event.inputs.publish_extensions == true
+        run: |
+          for vsix in dist/*.vsix; do
+            echo "Publicando $vsix no VS Code Marketplace via OIDC..."
+            npx --yes @vscode/vsce@4.1.1 publish --packagePath "$vsix" --oidc
+          done
+
+      - name: Publicar .vsix no Open VSX Registry
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.publish_extensions == 'true' || github.event.inputs.publish_extensions == true
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "${OVSX_PAT:-}" ]; then
+            echo "OVSX_PAT não configurado; pulando publicação no Open VSX."
+            exit 0
+          fi
+          for vsix in dist/*.vsix; do
+            echo "Publicando $vsix no Open VSX..."
+            npx --yes ovsx publish "$vsix" -p "$OVSX_PAT"
+          done

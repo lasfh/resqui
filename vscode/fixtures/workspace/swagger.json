@@ -1,0 +1,32 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Pedidos",
+    "version": "2.1.0"
+  },
+  "host": "localhost:8080",
+  "basePath": "/v2",
+  "schemes": ["http"],
+  "paths": {
+    "/pedidos": {
+      "get": {
+        "summary": "Lista os pedidos",
+        "produces": ["application/json"],
+        "responses": {
+          "200": { "description": "Lista de pedidos" }
+        }
+      }
+    },
+    "/pedidos/{id}": {
+      "delete": {
+        "summary": "Cancela um pedido",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": {
+          "204": { "description": "Cancelado" }
+        }
+      }
+    }
+  }
+}

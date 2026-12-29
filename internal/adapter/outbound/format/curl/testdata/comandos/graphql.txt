@@ -1,0 +1,4 @@
+curl 'https://api.exemplo.test/graphql' \
+  -H 'content-type: application/json' \
+  -H 'x-api-key: chave-publica-123' \
+  --data-raw '{"operationName":"Pedido","variables":{"id":"42","comItens":true},"query":"query Pedido($id: ID!, $comItens: Boolean!) {\n  pedido(id: $id) {\n    total\n    itens @include(if: $comItens) { sku }\n  }\n}"}'

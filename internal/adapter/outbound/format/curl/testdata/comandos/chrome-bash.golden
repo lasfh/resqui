@@ -1,0 +1,25 @@
+POST https://loja.exemplo.test/api/pedidos?pagina=1&ordem=data
+nome: loja.exemplo.test/api/pedidos
+header accept: "application/json, text/plain, */*"
+header accept-language: "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7"
+header content-type: "application/json"
+header origin: "https://loja.exemplo.test"
+header priority: "u=1, i"
+header referer: "https://loja.exemplo.test/pedidos"
+header sec-ch-ua: "\"Chromium\";v=\"131\", \"Not_A Brand\";v=\"24\""
+header sec-ch-ua-mobile: "?0"
+header sec-ch-ua-platform: "\"macOS\""
+header sec-fetch-dest: "empty"
+header sec-fetch-mode: "cors"
+header sec-fetch-site: "same-origin"
+header user-agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+cookie sid: "s%3Aabc123"
+cookie tema: "escuro"
+cookie _ga: "GA1.1.111.222"
+auth: bearer
+  token: "eyJhbGciOiJIUzI1NiJ9.e30.exemplo"
+corpo: raw
+  tipo: json
+  texto: "{\"cliente\":\"Sant'Anna\",\"obs\":\"urgente!\",\"endereco\":\"Rua A\\nCasa 2\",\"itens\":[{\"sku\":\"A-1\",\"qtd\":2}]}"
+aviso: O header Accept-Encoding foi descartado: o Resqui negocia a compressão sozinho, e com ele escrito à mão a resposta chegaria comprimida.
+aviso: A opção --compressed foi descartada: o Resqui já pede e desfaz a compressão sozinho.

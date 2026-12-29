@@ -1,0 +1,19 @@
+import requests
+
+url = "https://api.exemplo.com/arquivos/1"
+
+payload = open("dados.bin", "rb")
+
+headers = {
+    "Content-Type": "application/octet-stream",
+}
+
+response = requests.request(
+    "PUT",
+    url,
+    headers=headers,
+    data=payload,
+    allow_redirects=False,
+)
+
+print(response.text)

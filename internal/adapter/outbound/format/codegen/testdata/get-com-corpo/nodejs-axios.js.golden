@@ -1,0 +1,18 @@
+const axios = require("axios");
+
+const data = '{"query":{"match_all":{}}}';
+
+const config = {
+  method: "get",
+  url: "https://busca.exemplo.com/_search",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  data: data,
+  maxBodyLength: Infinity,
+  maxRedirects: 0,
+};
+
+axios.request(config)
+  .then((response) => console.log(JSON.stringify(response.data)))
+  .catch((error) => console.error(error));

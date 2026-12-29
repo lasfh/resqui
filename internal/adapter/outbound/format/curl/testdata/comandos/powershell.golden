@@ -1,0 +1,14 @@
+POST https://api.exemplo.test/v1/clientes
+nome: api.exemplo.test/v1/clientes
+header Content-Type: "application/json"
+header X-Empresa: "Sant'Anna \"Matriz\""
+auth: bearer
+  token: "{{API_TOKEN}}"
+opção timeoutSeconds: 15
+opção skipTlsVerify: true
+corpo: raw
+  tipo: json
+  texto: "{\"nome\":\"João d'Ávila\",\"apelido\":\"o \\\"Jota\\\"\"}"
+aviso: O comando está no estilo do PowerShell: a conversão das aspas é aproximada, confira o corpo e os headers.
+aviso: As aspas escritas como \" dentro de um argumento entre aspas foram lidas como aspas, como faz o PowerShell do Windows.
+aviso: Variáveis do shell viraram variáveis do Resqui e precisam ser definidas: {{API_TOKEN}}.

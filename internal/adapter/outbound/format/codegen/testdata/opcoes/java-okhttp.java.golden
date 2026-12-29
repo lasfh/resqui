@@ -1,0 +1,13 @@
+OkHttpClient client = new OkHttpClient().newBuilder()
+    .callTimeout(30, TimeUnit.SECONDS)
+    .protocols(Arrays.asList(Protocol.H2_PRIOR_KNOWLEDGE))
+    .build();
+// O OkHttp não tem atalho para desligar a verificação do certificado:
+// é preciso um sslSocketFactory e um hostnameVerifier próprios no builder.
+Request request = new Request.Builder()
+    .url("http://localhost:8080/v1/itens/1")
+    .method("DELETE", null)
+    .addHeader("Host", "api.interna")
+    .build();
+Response response = client.newCall(request).execute();
+System.out.println(response.body().string());

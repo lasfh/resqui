@@ -1,0 +1,11 @@
+{
+	"id": "9a1f6c2e-2d3b-4a7c-b1e4-6f0d8c5a2e31",
+	"name": "Globals",
+	"values": [
+		{ "key": "empresa", "value": "Exemplo Ltda", "type": "default", "enabled": true },
+		{ "key": "flag", "value": true, "type": "any", "enabled": false }
+	],
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-12-11T16:18:11.521Z",
+	"_postman_exported_using": "Postman/12.5.4"
+}

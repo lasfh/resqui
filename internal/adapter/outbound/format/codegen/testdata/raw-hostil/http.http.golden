@@ -1,0 +1,9 @@
+PUT /v1/itens/1?x='y' HTTP/1.1
+Host: api.exemplo.com
+X-Hostil: a'b"c\d $HOME `id` çã
+Content-Type: text/plain
+Content-Length: 57
+
+a'b"c\d $HOME `id` $(id) !x
+linha 2	col
+çã 😀 ‮fim

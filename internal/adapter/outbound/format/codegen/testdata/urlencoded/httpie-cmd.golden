@@ -1,0 +1,5 @@
+http.exe --form POST ^"https://api.exemplo.com/login^" ^
+  ^"Content-Type:application/x-www-form-urlencoded^" ^
+  ^"usuario=ana^\^@exemplo.com^" ^
+  ^"a b^&c^\=d=1 2^&3^\=4+5^" ^
+  ^"usuario=repetido^"

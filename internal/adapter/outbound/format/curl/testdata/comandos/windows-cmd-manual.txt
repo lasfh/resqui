@@ -1,0 +1,5 @@
+C:\Users\ana>curl -X PUT "https://api.exemplo.test/v1/clientes/7" ^
+  -H "Content-Type: application/json" ^
+  -H "Authorization: Bearer %API_TOKEN%" ^
+  -d "{\"nome\": \"Ana\", \"pasta\": \"C:\\dados\"}" ^
+  -o resposta.json

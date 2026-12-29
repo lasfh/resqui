@@ -1,0 +1,15 @@
+import requests
+
+url = "https://api.exemplo.com/"
+
+headers = {}
+
+response = requests.request(
+    "GET",
+    url,
+    headers=headers,
+    allow_redirects=False,
+    timeout=5,
+)
+
+print(response.text)

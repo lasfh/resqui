@@ -1,0 +1,19 @@
+curl 'https://loja.exemplo.test/api/pedidos?pagina=1&ordem=data' \
+  -H 'accept: application/json, text/plain, */*' \
+  -H 'accept-language: pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7' \
+  -H 'authorization: Bearer eyJhbGciOiJIUzI1NiJ9.e30.exemplo' \
+  -H 'content-type: application/json' \
+  -b 'sid=s%3Aabc123; tema=escuro; _ga=GA1.1.111.222' \
+  -H 'origin: https://loja.exemplo.test' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://loja.exemplo.test/pedidos' \
+  -H 'sec-ch-ua: "Chromium";v="131", "Not_A Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'accept-encoding: gzip, deflate, br, zstd' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+  --data-raw $'{"cliente":"Sant\'Anna","obs":"urgente\u0021","endereco":"Rua A\\nCasa 2","itens":[{"sku":"A-1","qtd":2}]}' \
+  --compressed

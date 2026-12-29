@@ -1,0 +1,9 @@
+POST https://api.exemplo.test/graphql
+nome: api.exemplo.test/graphql
+header content-type: "application/json"
+header x-api-key: "chave-publica-123"
+auth: inherit
+corpo: graphql
+  consulta: "query Pedido($id: ID!, $comItens: Boolean!) {\n  pedido(id: $id) {\n    total\n    itens @include(if: $comItens) { sku }\n  }\n}"
+  variáveis: "{\"id\":\"42\",\"comItens\":true}"
+  operação: "Pedido"

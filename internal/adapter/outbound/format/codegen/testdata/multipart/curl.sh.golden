@@ -1,0 +1,5 @@
+curl 'https://api.exemplo.com/upload' \
+  --form-string 'descricao=@/etc/passwd' \
+  --form-string 'outro=<arquivo;type=text/html' \
+  --form 'foto=@"fotos/minha foto.png";type=image/png' \
+  --form 'anexo=@relatorio.pdf;filename=final.pdf'

@@ -1,0 +1,5 @@
+PUT /arquivos/1 HTTP/1.1
+Host: api.exemplo.com
+Content-Type: application/octet-stream
+
+<conteúdo do arquivo dados.bin>

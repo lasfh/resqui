@@ -1,0 +1,706 @@
+[
+  {
+    "onde": "corpo inválido status",
+    "texto": "400"
+  },
+  {
+    "onde": "corpo inválido error",
+    "texto": "corpo inválido: unexpected EOF"
+  },
+  {
+    "onde": "não encontrado status",
+    "texto": "404"
+  },
+  {
+    "onde": "não encontrado error",
+    "texto": "buscar requisição: não encontrado"
+  },
+  {
+    "onde": "corpo grande demais status",
+    "texto": "413"
+  },
+  {
+    "onde": "corpo grande demais error",
+    "texto": "o corpo passa do limite de 5 MiB"
+  },
+  {
+    "onde": "importar ambiente como coleção status",
+    "texto": "400"
+  },
+  {
+    "onde": "importar ambiente como coleção error",
+    "texto": "este arquivo é um ambiente do Postman (\"Env\"), não uma coleção: importe-o dentro de uma coleção, na lista de ambientes dela"
+  },
+  {
+    "onde": "importar arquivo ilegível status",
+    "texto": "400"
+  },
+  {
+    "onde": "importar arquivo ilegível error",
+    "texto": "o arquivo não é um JSON nem um YAML válido"
+  },
+  {
+    "onde": "detectar arquivo ilegível status",
+    "texto": "200"
+  },
+  {
+    "onde": "detectar arquivo ilegível message",
+    "texto": "o arquivo não é um JSON nem um YAML válido"
+  },
+  {
+    "onde": "detectar coleção v1 status",
+    "texto": "200"
+  },
+  {
+    "onde": "detectar coleção v1 message",
+    "texto": "esta é uma coleção no formato antigo (v1) do Postman (\"Old\"), que o Resqui não lê: no Postman, exporte-a novamente escolhendo Collection v2.1"
+  },
+  {
+    "onde": "detectar coleção v1 name",
+    "texto": "Old"
+  },
+  {
+    "onde": "detectar cURL status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman status",
+    "texto": "201"
+  },
+  {
+    "onde": "importar coleção do Postman name",
+    "texto": "Alpha"
+  },
+  {
+    "onde": "importar coleção do Postman message",
+    "texto": "Em \"requisição sem nome\", o corpo de arquivo veio sem o arquivo, que não faz parte do export: escolha-o antes de enviar."
+  },
+  {
+    "onde": "importar coleção do Postman message",
+    "texto": "Em \"pasta sem nome/Beta\", o script do evento \"custom\" não foi importado: o Resqui só executa os de pré-requisição e de teste."
+  },
+  {
+    "onde": "importar coleção do Postman message",
+    "texto": "Em \"item 4\", o item não pôde ser lido e foi ignorado."
+  },
+  {
+    "onde": "importar coleção do Postman warnings",
+    "texto": "Em \"requisição sem nome\", o corpo de arquivo veio sem o arquivo, que não faz parte do export: escolha-o antes de enviar."
+  },
+  {
+    "onde": "importar coleção do Postman warnings",
+    "texto": "Em \"pasta sem nome/Beta\", o script do evento \"custom\" não foi importado: o Resqui só executa os de pré-requisição e de teste."
+  },
+  {
+    "onde": "importar coleção do Postman warnings",
+    "texto": "Em \"item 4\", o item não pôde ser lido e foi ignorado."
+  },
+  {
+    "onde": "importar coleção do Postman coleção status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman coleção name",
+    "texto": "Alpha"
+  },
+  {
+    "onde": "importar coleção do Postman ambientes status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman árvore status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman árvore name",
+    "texto": "requisição sem nome"
+  },
+  {
+    "onde": "importar coleção do Postman árvore name",
+    "texto": "Beta"
+  },
+  {
+    "onde": "importar coleção do Postman árvore name",
+    "texto": "pasta sem nome"
+  },
+  {
+    "onde": "importar coleção do Postman árvore name",
+    "texto": "Gamma"
+  },
+  {
+    "onde": "importar coleção do Postman requisição status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman requisição name",
+    "texto": "requisição sem nome"
+  },
+  {
+    "onde": "importar coleção do Postman requisição status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman requisição name",
+    "texto": "Beta"
+  },
+  {
+    "onde": "importar coleção do Postman requisição status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar coleção do Postman requisição name",
+    "texto": "Exemplo 1"
+  },
+  {
+    "onde": "importar coleção do Postman requisição name",
+    "texto": "Named"
+  },
+  {
+    "onde": "importar coleção do Postman requisição name",
+    "texto": "Gamma"
+  },
+  {
+    "onde": "importar OpenAPI status",
+    "texto": "201"
+  },
+  {
+    "onde": "importar OpenAPI name",
+    "texto": "API sem nome"
+  },
+  {
+    "onde": "importar OpenAPI description",
+    "texto": "valores possíveis: a, b"
+  },
+  {
+    "onde": "importar OpenAPI message",
+    "texto": "O documento traz 2 servidores: cada um virou um ambiente, com o seu {{baseUrl}}."
+  },
+  {
+    "onde": "importar OpenAPI message",
+    "texto": "A variável de caminho :id não tem exemplo no documento: preencha o valor nas variáveis de caminho da requisição antes de enviar."
+  },
+  {
+    "onde": "importar OpenAPI warnings",
+    "texto": "O documento traz 2 servidores: cada um virou um ambiente, com o seu {{baseUrl}}."
+  },
+  {
+    "onde": "importar OpenAPI warnings",
+    "texto": "A variável de caminho :id não tem exemplo no documento: preencha o valor nas variáveis de caminho da requisição antes de enviar."
+  },
+  {
+    "onde": "importar OpenAPI coleção status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar OpenAPI coleção name",
+    "texto": "API sem nome"
+  },
+  {
+    "onde": "importar OpenAPI coleção description",
+    "texto": "valores possíveis: a, b"
+  },
+  {
+    "onde": "importar OpenAPI ambientes status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar OpenAPI ambientes name",
+    "texto": "https://a.h.test"
+  },
+  {
+    "onde": "importar OpenAPI ambientes description",
+    "texto": "valores possíveis: a, b"
+  },
+  {
+    "onde": "importar OpenAPI ambientes name",
+    "texto": "https://c.h.test"
+  },
+  {
+    "onde": "importar OpenAPI árvore status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar OpenAPI árvore name",
+    "texto": "POST /u/{id}"
+  },
+  {
+    "onde": "importar OpenAPI requisição status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar OpenAPI requisição raw",
+    "texto": "{\n  \"mail\": \"usuario@exemplo.com\",\n  \"site\": \"https://exemplo.com\",\n  \"extra\": {\n    \"chave\": \"\"\n  }\n}"
+  },
+  {
+    "onde": "importar OpenAPI requisição name",
+    "texto": "POST /u/{id}"
+  },
+  {
+    "onde": "importar cURL status",
+    "texto": "200"
+  },
+  {
+    "onde": "importar cURL name",
+    "texto": "127.0.0.1:\u003cporta\u003e/a"
+  },
+  {
+    "onde": "importar cURL warnings",
+    "texto": "Opções que o importador não conhece foram ignoradas, como se não levassem argumento: --frobnicate. Se alguma levava, confira a URL."
+  },
+  {
+    "onde": "importar cURL warnings",
+    "texto": "O header Content-Length foi descartado: o tamanho do corpo é calculado no envio."
+  },
+  {
+    "onde": "importar cURL warnings",
+    "texto": "A opção --compressed foi descartada: o Resqui já pede e desfaz a compressão sozinho."
+  },
+  {
+    "onde": "importar cURL warnings",
+    "texto": "Um -b aponta para um arquivo de cookies, que o Resqui não lê: para guardar os cookies entre uma execução e outra, ligue o guarda-cookies nas opções."
+  },
+  {
+    "onde": "erro de rede status",
+    "texto": "200"
+  },
+  {
+    "onde": "erro de rede error",
+    "texto": "dial tcp 127.0.0.1:1: connect: connection refused"
+  },
+  {
+    "onde": "script de pré-requisição com erro status",
+    "texto": "200"
+  },
+  {
+    "onde": "script de pré-requisição com erro preRequestError",
+    "texto": "prerequest · requisição Pre: Error: boom (linha 1, coluna 7)"
+  },
+  {
+    "onde": "script de pré-requisição com erro name",
+    "texto": "Pre"
+  },
+  {
+    "onde": "script de teste com erro status",
+    "texto": "200"
+  },
+  {
+    "onde": "script de teste com erro testError",
+    "texto": "test · requisição Test: ReferenceError: nope is not defined (linha 2, coluna 5)"
+  },
+  {
+    "onde": "script de teste com erro name",
+    "texto": "Test"
+  },
+  {
+    "onde": "script de teste com erro error",
+    "texto": "expected 1 to equal 2"
+  },
+  {
+    "onde": "script de teste com erro name",
+    "texto": "equal"
+  },
+  {
+    "onde": "script que estoura o prazo status",
+    "texto": "200"
+  },
+  {
+    "onde": "script que estoura o prazo preRequestError",
+    "texto": "prerequest · requisição Loop: Error: o script não terminou em 300ms e foi interrompido"
+  },
+  {
+    "onde": "script que estoura o prazo name",
+    "texto": "Loop"
+  },
+  {
+    "onde": "autoconexão recusada status",
+    "texto": "200"
+  },
+  {
+    "onde": "autoconexão recusada error",
+    "texto": "o Resqui não envia requisições para a própria API (127.0.0.1:\u003cporta\u003e é a porta em que a API do Resqui escuta)"
+  },
+  {
+    "onde": "auth mal configurada status",
+    "texto": "200"
+  },
+  {
+    "onde": "auth mal configurada error",
+    "texto": "configurar autenticação hawk: campo authId obrigatório; campo authKey obrigatório"
+  },
+  {
+    "onde": "variável de caminho status",
+    "texto": "200"
+  },
+  {
+    "onde": "verificar script status",
+    "texto": "200"
+  },
+  {
+    "onde": "verificar script message",
+    "texto": "Unexpected token ="
+  },
+  {
+    "onde": "verificar script name",
+    "texto": "SyntaxError"
+  },
+  {
+    "onde": "rodada parada na falha status",
+    "texto": "200"
+  },
+  {
+    "onde": "rodada parada na falha start name",
+    "texto": "Delta"
+  },
+  {
+    "onde": "rodada parada na falha start name",
+    "texto": "Fails"
+  },
+  {
+    "onde": "rodada parada na falha start name",
+    "texto": "Echo"
+  },
+  {
+    "onde": "rodada parada na falha progress name",
+    "texto": "Fails"
+  },
+  {
+    "onde": "rodada parada na falha request name",
+    "texto": "Fails"
+  },
+  {
+    "onde": "rodada parada na falha request error",
+    "texto": "expected 1 to equal 2"
+  },
+  {
+    "onde": "rodada parada na falha request name",
+    "texto": "equal"
+  },
+  {
+    "onde": "rodada parada na falha done error",
+    "texto": "a rodada parou na primeira falha, como pedido (stopOnFailure)"
+  },
+  {
+    "onde": "rodada parada na falha done name",
+    "texto": "Fails"
+  },
+  {
+    "onde": "rodada parada na falha done message",
+    "texto": "expected 1 to equal 2"
+  },
+  {
+    "onde": "rodada parada no erro status",
+    "texto": "200"
+  },
+  {
+    "onde": "rodada parada no erro start name",
+    "texto": "Epsilon"
+  },
+  {
+    "onde": "rodada parada no erro start name",
+    "texto": "Down"
+  },
+  {
+    "onde": "rodada parada no erro start name",
+    "texto": "Up"
+  },
+  {
+    "onde": "rodada parada no erro progress name",
+    "texto": "Down"
+  },
+  {
+    "onde": "rodada parada no erro request name",
+    "texto": "Down"
+  },
+  {
+    "onde": "rodada parada no erro request error",
+    "texto": "dial tcp 127.0.0.1:1: connect: connection refused"
+  },
+  {
+    "onde": "rodada parada no erro done error",
+    "texto": "a rodada parou no primeiro erro: dial tcp 127.0.0.1:1: connect: connection refused"
+  },
+  {
+    "onde": "rodada parada no erro done name",
+    "texto": "Down"
+  },
+  {
+    "onde": "rodada parada no erro done message",
+    "texto": "dial tcp 127.0.0.1:1: connect: connection refused"
+  },
+  {
+    "onde": "rodada com pasta que não existe status",
+    "texto": "404"
+  },
+  {
+    "onde": "rodada com pasta que não existe error",
+    "texto": "buscar pasta: não encontrado"
+  },
+  {
+    "onde": "fluxo sem nome status",
+    "texto": "200"
+  },
+  {
+    "onde": "fluxo sem nome name",
+    "texto": "Fluxo"
+  },
+  {
+    "onde": "fluxo com captura que falha status",
+    "texto": "200"
+  },
+  {
+    "onde": "fluxo com captura que falha error",
+    "texto": "o passo \"Echo\" falhou: captura \"x\": a resposta não trouxe o header X-None"
+  },
+  {
+    "onde": "fluxo com captura que falha name",
+    "texto": "Fluxo"
+  },
+  {
+    "onde": "fluxo com captura que falha error",
+    "texto": "captura \"x\": a resposta não trouxe o header X-None"
+  },
+  {
+    "onde": "fluxo com captura que falha name",
+    "texto": "Echo"
+  },
+  {
+    "onde": "fluxo com captura que falha name",
+    "texto": "passo sem nome"
+  },
+  {
+    "onde": "duplicar requisição status",
+    "texto": "201"
+  },
+  {
+    "onde": "duplicar requisição name",
+    "texto": "Echo (cópia)"
+  },
+  {
+    "onde": "definir globais status",
+    "texto": "200"
+  },
+  {
+    "onde": "definir globais name",
+    "texto": "Globais"
+  },
+  {
+    "onde": "exportar coleção sem nome de arquivo status",
+    "texto": "200"
+  },
+  {
+    "onde": "exportar coleção sem nome de arquivo arquivo",
+    "texto": "attachment; filename=\"colecao.postman_collection.json\"; filename*=UTF-8''colecao.postman_collection.json"
+  },
+  {
+    "onde": "exportar coleção do Resqui sem nome de arquivo status",
+    "texto": "200"
+  },
+  {
+    "onde": "exportar coleção do Resqui sem nome de arquivo arquivo",
+    "texto": "attachment; filename=\"colecao.resqui.json\"; filename*=UTF-8''colecao.resqui.json"
+  },
+  {
+    "onde": "exportar ambiente sem nome de arquivo status",
+    "texto": "200"
+  },
+  {
+    "onde": "exportar ambiente sem nome de arquivo arquivo",
+    "texto": "attachment; filename=\"ambiente.postman_environment.json\"; filename*=UTF-8''ambiente.postman_environment.json"
+  },
+  {
+    "onde": "código com alvo desconhecido status",
+    "texto": "400"
+  },
+  {
+    "onde": "código com alvo desconhecido error",
+    "texto": "alvo de geração de código desconhecido: \"cobol\""
+  },
+  {
+    "onde": "código com alvo que recusa status",
+    "texto": "422"
+  },
+  {
+    "onde": "código com alvo que recusa error",
+    "texto": "gerar código: o alvo não consegue escrever esta requisição: o OkHttp não envia corpo em GET"
+  },
+  {
+    "onde": "código com certificado ignorado status",
+    "texto": "200"
+  },
+  {
+    "onde": "código com certificado ignorado code",
+    "texto": "OkHttpClient client = new OkHttpClient().newBuilder()\n    .callTimeout(30, TimeUnit.SECONDS)\n    .build();\n// O OkHttp não tem atalho para desligar a verificação do certificado:\n// é preciso um sslSocketFactory e um hostnameVerifier próprios no builder.\nRequest request = new Request.Builder()\n    .url(\"http://127.0.0.1:\u003cporta\u003e/c\")\n    .method(\"GET\", null)\n    .addHeader(\"User-Agent\", \"resqui\")\n    .addHeader(\"Accept\", \"*/*\")\n    .build();\nResponse response = client.newCall(request).execute();\nSystem.out.println(response.body().string());\n"
+  },
+  {
+    "onde": "código com HTTP/2 status",
+    "texto": "200"
+  },
+  {
+    "onde": "código com HTTP/2 code",
+    "texto": "import requests\n\nurl = \"http://127.0.0.1:\u003cporta\u003e/c\"\n\nheaders = {\n    \"User-Agent\": \"resqui\",\n    \"Accept\": \"*/*\",\n}\n\n# O Requests só fala HTTP/1.1.\nresponse = requests.request(\n    \"GET\",\n    url,\n    headers=headers,\n    timeout=30,\n)\n\nprint(response.text)\n"
+  },
+  {
+    "onde": "código com HTTP/2 no Axios status",
+    "texto": "200"
+  },
+  {
+    "onde": "código com HTTP/2 no Axios code",
+    "texto": "const axios = require(\"axios\");\n\nconst config = {\n  method: \"get\",\n  url: \"http://127.0.0.1:\u003cporta\u003e/c\",\n  headers: {\n    \"User-Agent\": \"resqui\",\n    \"Accept\": \"*/*\",\n  },\n  timeout: 30000,\n};\n\n// O Axios no Node.js só fala HTTP/1.1.\naxios.request(config)\n  .then((response) =\u003e console.log(JSON.stringify(response.data)))\n  .catch((error) =\u003e console.error(error));\n"
+  },
+  {
+    "onde": "código com corpo de arquivo sem arquivo status",
+    "texto": "400"
+  },
+  {
+    "onde": "código com corpo de arquivo sem arquivo error",
+    "texto": "escolha o arquivo a enviar no corpo"
+  },
+  {
+    "onde": "código com corpo de arquivo no fetch status",
+    "texto": "400"
+  },
+  {
+    "onde": "código com corpo de arquivo no fetch error",
+    "texto": "escolha o arquivo a enviar no corpo"
+  },
+  {
+    "onde": "OAuth 2.0 situação status",
+    "texto": "200"
+  },
+  {
+    "onde": "OAuth 2.0 recusado pelo provedor status",
+    "texto": "502"
+  },
+  {
+    "onde": "OAuth 2.0 recusado pelo provedor error",
+    "texto": "obter o token OAuth 2.0: obter token: servidor de autorização recusou o pedido (HTTP 400, invalid_client)"
+  },
+  {
+    "onde": "OAuth 2.0 mal configurado status",
+    "texto": "400"
+  },
+  {
+    "onde": "OAuth 2.0 mal configurado error",
+    "texto": "obter token: configurar autenticação oauth2: campo accessTokenUrl obrigatório; campo clientId obrigatório"
+  },
+  {
+    "onde": "OAuth 2.0 autorização que não existe status",
+    "texto": "404"
+  },
+  {
+    "onde": "OAuth 2.0 autorização que não existe error",
+    "texto": "autorização não encontrada ou expirada; peça o token de novo"
+  },
+  {
+    "onde": "OAuth 2.0 página de retorno status",
+    "texto": "400"
+  },
+  {
+    "onde": "OAuth 2.0 página de retorno texto",
+    "texto": "Resqui — Autorização não reconhecida Autorização não reconhecida Este retorno não corresponde a nenhuma autorização em andamento, ou ela já foi usada ou expirou. Volte ao Resqui e peça o token de novo."
+  },
+  {
+    "onde": "OAuth 2.0 página de retorno lang",
+    "texto": "pt-BR"
+  },
+  {
+    "onde": "histórico status",
+    "texto": "200"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Down"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Echo"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Fails"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Hawk"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Loop"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Loop"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Net"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Path"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Pre"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Pre"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Self"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Test"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "Test"
+  },
+  {
+    "onde": "histórico error",
+    "texto": "configurar autenticação hawk: campo authId obrigatório; campo authKey obrigatório"
+  },
+  {
+    "onde": "histórico error",
+    "texto": "dial tcp 127.0.0.1:1: connect: connection refused"
+  },
+  {
+    "onde": "histórico error",
+    "texto": "dial tcp 127.0.0.1:1: connect: connection refused"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "equal"
+  },
+  {
+    "onde": "histórico name",
+    "texto": "equal"
+  },
+  {
+    "onde": "histórico error",
+    "texto": "expected 1 to equal 2"
+  },
+  {
+    "onde": "histórico error",
+    "texto": "expected 1 to equal 2"
+  },
+  {
+    "onde": "histórico error",
+    "texto": "o Resqui não envia requisições para a própria API (127.0.0.1:\u003cporta\u003e é a porta em que a API do Resqui escuta)"
+  },
+  {
+    "onde": "histórico preRequestError",
+    "texto": "prerequest · requisição Loop: Error: o script não terminou em 300ms e foi interrompido"
+  },
+  {
+    "onde": "histórico preRequestError",
+    "texto": "prerequest · requisição Pre: Error: boom (linha 1, coluna 7)"
+  },
+  {
+    "onde": "histórico testError",
+    "texto": "test · requisição Test: ReferenceError: nope is not defined (linha 2, coluna 5)"
+  }
+]
