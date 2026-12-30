@@ -244,6 +244,11 @@ func (m *Manager) forward(w http.ResponseWriter, r *http.Request, svc PortServic
 		Transport: conn.Transport,
 		ModifyResponse: func(resp *http.Response) error {
 			status.Store(int64(resp.StatusCode))
+			// Em respostas gRPC Trailers-Only (ex.: erro imediato), grpc-status
+			// já chega nos headers iniciais e não há corpo nem trailers finais.
+			if isGRPC && resp.Header.Get("Grpc-Status") != "" && len(resp.Trailer) == 0 {
+				cw.trailersOnly.Store(true)
+			}
 			// Também no 101 do WebSocket: o ReverseProxy chama o
 			// ModifyResponse antes de sequestrar a conexão.
 			resp.Header.Set(MockHeader, svc.Name)
@@ -440,11 +445,19 @@ func (m *Manager) proxyLogger() *log.Logger {
 // ganha o fechamento pelo contexto e o prazo; a resposta que o serviço ainda
 // escreve num pedido comum segue pelo ResponseWriter, que o net/http fecha
 // quando o manipulador volta.
+//
+// Em respostas gRPC Trailers-Only (grpc-status já nos headers iniciais),
+// Flush suprime descargas prematuras enquanto nenhum byte de corpo foi
+// escrito: o ReverseProxy arma um AfterFunc com FlushInterval=-1 e, se ele
+// disparar antes do EOF, o net/http fecha os headers com END_STREAM=false e
+// envia um DATA vazio final sem frame de trailers — quebrando o cliente gRPC.
 type responseCounter struct {
 	http.ResponseWriter
 	ctx       context.Context
 	halfClose time.Duration
 	bytes     atomic.Int64
+	// trailersOnly indica resposta gRPC com grpc-status nos headers iniciais.
+	trailersOnly atomic.Bool
 	// hijacked diz que a conexão do cliente já é do ReverseProxy (o 101):
 	// o ErrorHandler não pode mais escrever pelo ResponseWriter.
 	hijacked atomic.Bool
@@ -454,6 +467,13 @@ func (c *responseCounter) Write(b []byte) (int, error) {
 	n, err := c.ResponseWriter.Write(b)
 	c.bytes.Add(int64(n))
 	return n, err
+}
+
+func (c *responseCounter) Flush() {
+	if c.trailersOnly.Load() && c.bytes.Load() == 0 {
+		return
+	}
+	_ = http.NewResponseController(c.ResponseWriter).Flush()
 }
 
 func (c *responseCounter) Unwrap() http.ResponseWriter { return c.ResponseWriter }

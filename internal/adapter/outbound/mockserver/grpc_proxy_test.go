@@ -570,3 +570,82 @@ func TestGRPCProxyOnMockPort(t *testing.T) {
 		}
 	})
 }
+
+type delayedEOFBody struct {
+	delay time.Duration
+}
+
+func (b delayedEOFBody) Read([]byte) (int, error) {
+	time.Sleep(b.delay)
+	return 0, io.EOF
+}
+
+func (delayedEOFBody) Close() error { return nil }
+
+type staticRoundTripper func(*http.Request) (*http.Response, error)
+
+func (f staticRoundTripper) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+type fixedTransportServices struct {
+	list []PortService
+	tr   http.RoundTripper
+}
+
+func (f fixedTransportServices) List(context.Context, string) ([]PortService, error) {
+	return f.list, nil
+}
+
+func (f fixedTransportServices) Connect(context.Context, string) (*Connection, error) {
+	return &Connection{Transport: f.tr}, nil
+}
+
+// Regressão: quando o serviço responde gRPC Trailers-Only (erro imediato com
+// grpc-status nos headers iniciais), o timer de FlushInterval=-1 do
+// ReverseProxy não pode forçar o flush antes do EOF do corpo vazio.
+func TestGRPCProxyTrailersOnlyDoesNotFlushEarly(t *testing.T) {
+	_, reqDesc, respDesc := compileMockserverEcho(t)
+
+	m := NewManager("127.0.0.1", func(context.Context, string) ([]Route, error) {
+		return nil, nil
+	}, slog.New(slog.DiscardHandler))
+	m.UseServices(fixedTransportServices{
+		list: []PortService{{ID: "svc-tr", Name: "echo-tr", Prefix: "/", Port: 8080}},
+		tr: staticRoundTripper(func(*http.Request) (*http.Response, error) {
+			h := make(http.Header)
+			h.Set("Content-Type", "application/grpc")
+			h.Set("Grpc-Status", "5") // NotFound
+			h.Set("Grpc-Message", "item ausente")
+			return &http.Response{
+				StatusCode:    http.StatusOK,
+				Header:        h,
+				Body:          delayedEOFBody{delay: 25 * time.Millisecond},
+				ContentLength: -1,
+			}, nil
+		}),
+	})
+	t.Cleanup(m.Close)
+
+	port := freePort(t)
+	if err := m.Apply(dommock.MockConfig{CollectionID: "col-tr", Enabled: true, Port: port}); err != nil {
+		t.Fatalf("subir mock: %v", err)
+	}
+
+	conn, err := grpc.NewClient(fmt.Sprintf("127.0.0.1:%d", port), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		t.Fatalf("conectar mock: %v", err)
+	}
+	defer conn.Close()
+
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+
+	req := dynamicpb.NewMessage(reqDesc)
+	req.Set(reqDesc.Fields().ByName("message"), protoreflect.ValueOfString("x"))
+	resp := dynamicpb.NewMessage(respDesc)
+
+	err = conn.Invoke(ctx, "/mockserver.echo.EchoService/UnaryEcho", req, resp)
+	st := status.Convert(err)
+	if st.Code() != codes.NotFound || st.Message() != "item ausente" {
+		t.Fatalf("status = (%v, %q), esperado (NotFound, item ausente)", st.Code(), st.Message())
+	}
+}
