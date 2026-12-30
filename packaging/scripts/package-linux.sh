@@ -64,7 +64,7 @@ NFPM_CMD=""
 if command -v nfpm >/dev/null 2>&1; then
   NFPM_CMD="nfpm"
 elif command -v go >/dev/null 2>&1; then
-  NFPM_CMD="go run github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.0"
+  NFPM_CMD="go run github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.2"
 else
   if [ "${REQUIRE_NFPM:-0}" = "1" ]; then
     printf 'erro: nfpm não encontrado e REQUIRE_NFPM=1.\n' >&2
